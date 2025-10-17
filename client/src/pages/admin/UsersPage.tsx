@@ -1,0 +1,14 @@
+const UsersPage = () => {
+  return (
+    <div style={{ padding: '24px' }}>
+      <h1 style={{ fontSize: '24px', fontWeight: '700', marginBottom: '16px' }}>
+        Users Management
+      </h1>
+      <p style={{ color: '#6B7280' }}>
+        Users page - chức năng sẽ được triển khai sau
+      </p>
+    </div>
+  );
+};
+
+export default UsersPage;

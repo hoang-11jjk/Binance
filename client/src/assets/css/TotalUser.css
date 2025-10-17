@@ -1,0 +1,52 @@
+/* TotalUser Card */
+
+.total-user-card {
+  box-sizing: border-box;
+  width: 328.32px;
+  height: 91px;
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.total-user-card__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #71717A;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.total-user-card__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.total-user-card__value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.total-user-card__change {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #22C55E;
+}
+
+.total-user-card__change--negative {
+  color: #EF4444;
+}
+
+.total-user-card__arrow {
+  width: 16px;
+  height: 16px;
+}
