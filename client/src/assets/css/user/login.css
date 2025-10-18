@@ -172,6 +172,7 @@
   border: none;
   cursor: pointer;
   transition: background 0.2s ease;
+  z-index: 1;
 }
 
 .user-login-button-text {
@@ -189,6 +190,7 @@
   align-items: center;
   text-align: center;
   color: #FFFFFF;
+  z-index: 2;
 }
 
 .user-login-button:hover {

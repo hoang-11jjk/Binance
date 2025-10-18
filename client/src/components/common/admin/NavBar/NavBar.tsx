@@ -1,9 +1,9 @@
-import { NavLink, useNavigate } from 'react-router-dom';
-import { useAppDispatch } from '../../../hooks/useRedux';
-import { logout } from '../../../slices/admin/authSlice';
-import '../../../assets/css/admin/NavBar.css';
 import { useState } from 'react';
-import ConfirmModal from './ui/ConfirmModal';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { useAppDispatch } from '../../../../hooks/useRedux';
+import { logout } from '../../../../slices/admin/authSlice';
+import '../../../../assets/css/admin/NavBar.css';
+import ConfirmModal from '../ui/ConfirmModal';
 
 const NavBar = () => {
   const dispatch = useAppDispatch();
@@ -125,7 +125,7 @@ const NavBar = () => {
           Sign out
         </button>
       </div>
-      
+
       <ConfirmModal
         open={confirmOpen}
         title="Confirm sign out"

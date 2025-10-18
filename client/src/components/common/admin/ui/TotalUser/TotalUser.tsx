@@ -1,6 +1,6 @@
-import '../../../../assets/css/TotalUser.css';
+import '../../../../../assets/css/TotalUser.css';
 
-export default function TotalUser() {
+const TotalUser = () => {
   return (
     <div className="total-user-card">
       <div className="total-user-card__label">USER</div>
@@ -24,4 +24,6 @@ export default function TotalUser() {
       </div>
     </div>
   );
-}
+};
+
+export default TotalUser;

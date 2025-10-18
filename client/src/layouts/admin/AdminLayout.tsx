@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
-import Header from '../components/common/admin/Header';
-import NavBar from '../components/common/admin/NavBar';
+import Header from '../../components/common/admin/Header';
+import NavBar from '../../components/common/admin/NavBar';
 
 const AdminLayout = () => {
   return (

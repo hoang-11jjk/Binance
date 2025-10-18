@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import type { AdminType } from '../../types/adminType';
+import type { AdminType } from '../../types/admin';
 import apiRequest from '../../api/apiRequest';
 
 interface LoginPayload {
