@@ -1,4 +1,4 @@
-/* User Login Page */
+/* User Login Form */
 
 .user-login-page {
   min-height: 100vh;
@@ -6,135 +6,241 @@
   align-items: center;
   justify-content: center;
   background: #F9FAFB;
-  padding: 20px;
+  position: relative;
 }
 
-/* Login Form Container */
-.user-login-form {
-  position: relative;
+.user-login-form-container {
+  position: absolute;
   width: 448px;
+  height: 360px;
+  left: calc(50% - 448px/2);
+  top: calc(50% - 360px/2);
   background: #FFFFFF;
   box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -2px rgba(0, 0, 0, 0.1);
   border-radius: 12px;
-  padding: 40px 32px;
-  box-sizing: border-box;
+  padding: 0;
 }
 
-/* Title */
-.user-login-form__title {
-  font-size: 28px;
-  font-weight: 700;
-  color: #111827;
+.user-login-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 24px;
+  font-family: 'Segoe UI Symbol', 'Segoe UI', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 18.2812px;
+  line-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  margin: 0 0 24px 0;
+  color: #000000;
+  margin: 0;
+  white-space: nowrap;
 }
 
-/* Success Message */
-.user-login-form__success {
-  text-align: center;
+.user-login-success {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 60px;
+  font-family: 'Segoe UI Symbol', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
   color: #16A34A;
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 16px;
-}
-
-/* Error Message */
-.user-login-form__error {
   text-align: center;
-  color: #DC2626;
+  padding: 8px 12px;
+  background: #F0FDF4;
+  border-radius: 4px;
+}
+
+.user-login-error {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 60px;
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 16px;
-  padding: 8px;
+  color: #DC2626;
   background: #FEE2E2;
-  border-radius: 6px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  text-align: center;
+  z-index: 10;
 }
 
-/* Input Group */
-.user-login-form__group {
-  margin-bottom: 20px;
+.user-login-form {
+  position: absolute;
+  height: 189px;
+  left: 24px;
+  right: 24px;
+  top: 100px;
 }
 
-/* Input Field */
-.user-login-form__input {
+.user-login-field {
+  position: relative;
+  height: 42px;
+  margin: 0;
+}
+
+.user-login-field:nth-child(1) {
+  position: absolute;
+  top: 0px;
+  left: 0;
+  right: 0;
+}
+
+.user-login-field:nth-child(2) {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  right: 0;
+}
+
+.user-login-input {
+  box-sizing: border-box;
+  position: absolute;
+  height: 42px;
+  left: 0px;
+  right: 0px;
+  top: 0px;
   width: 100%;
-  height: 48px;
-  padding: 12px 16px;
-  font-size: 15px;
-  color: #374151;
+  padding: 11px 9px;
+  font-family: 'Roboto', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15.625px;
+  line-height: 18px;
+  color: #000000;
   background: #FFFFFF;
   border: 1px solid #D1D5DB;
-  border-radius: 8px;
-  box-sizing: border-box;
+  border-radius: 4px;
+  outline: none;
   transition: all 0.2s ease;
 }
 
-.user-login-form__input::placeholder {
+.user-login-input::placeholder {
   color: #9CA3AF;
 }
 
-.user-login-form__input:focus {
-  outline: none;
-  border-color: #16A34A;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+.user-login-input:focus {
+  border-color: #4F46E5;
 }
 
-.user-login-form__input.error {
-  border-color: #DC2626;
+.user-login-input.error {
+  border-color: #FF0004;
+  color: #FF0004;
 }
 
-.user-login-form__input.error:focus {
-  border-color: #DC2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+.user-login-input.error::placeholder {
+  color: #FF0004;
 }
 
-/* Field Error Text */
-.user-login-form__field-error {
-  display: block;
-  margin-top: 6px;
-  font-size: 13px;
-  color: #DC2626;
+.user-login-field-error {
+  position: absolute;
+  width: 400px;
+  height: 24px;
+  left: 0px;
+  font-family: 'Roboto', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 16px;
+  display: flex;
+  align-items: center;
+  color: #FF0000;
+  margin: 0;
 }
 
-/* Submit Button */
-.user-login-form__button {
-  width: 100%;
-  height: 48px;
-  background: #16A34A;
-  color: #FFFFFF;
-  font-size: 16px;
-  font-weight: 600;
+.user-login-field:nth-child(1) .user-login-field-error {
+  top: 42px;
+}
+
+.user-login-field:nth-child(2) .user-login-field-error {
+  top: 42px;
+}
+
+.user-login-button {
+  position: absolute;
+  height: 40px;
+  left: 0px;
+  right: 0px;
+  top: 160px;
+  background: #4F46E5;
+  border-radius: 4px;
   border: none;
-  border-radius: 8px;
   cursor: pointer;
   transition: background 0.2s ease;
-  margin-top: 8px;
 }
 
-.user-login-form__button:hover {
-  background: #15803D;
+.user-login-button-text {
+  position: absolute;
+  width: 78.28px;
+  height: 16px;
+  left: calc(50% - 78.28px/2);
+  top: 12px;
+  font-family: 'Roboto', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15.75px;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #FFFFFF;
 }
 
-.user-login-form__button:disabled {
+.user-login-button:hover {
+  background: #4338CA;
+}
+
+.user-login-button:disabled {
   background: #9CA3AF;
   cursor: not-allowed;
 }
 
-/* Footer */
-.user-login-form__footer {
-  text-align: center;
-  margin-top: 20px;
+.user-login-footer {
+  position: absolute;
+  height: 20px;
+  left: calc(50% - 133px/2 - 45.5px);
+  top: 310px;
+  font-family: 'Segoe UI Symbol', sans-serif;
+  font-style: normal;
+  font-weight: 400;
   font-size: 14px;
-  color: #6B7280;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #000000;
+  white-space: nowrap;
 }
 
-.user-login-form__footer-link {
-  color: #2563EB;
-  font-weight: 600;
+.user-login-signup-link {
+  position: relative;
+  margin-left: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  text-align: center;
+  color: #4F46E5;
   text-decoration: none;
-  margin-left: 4px;
 }
 
-.user-login-form__footer-link:hover {
+.user-login-signup-link:hover {
   text-decoration: underline;
+}
+
+/* Hide default labels and actions from old design */
+.user-login-label,
+.user-login-actions,
+.user-login-subtitle,
+.user-login-remember,
+.user-login-link {
+  display: none;
 }

@@ -1,21 +1,20 @@
 import { type FormEvent, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import '../../assets/css/user/login.css';
 import { useAppDispatch, useAppSelector } from '../../hooks/useRedux';
-import { clearUserAuthError, loginUser } from '../../slices/user/userAuthSlice';
+import { clearError, loginUser } from '../../slices/user/userAuthSlice';
 import { hasMinLength, isRequired } from '../../utils/validation';
 
 interface FieldErrors {
-  username?: string;
+  email?: string;
   password?: string;
 }
 
 const UserLogin = () => {
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
   const { status, error } = useAppSelector((state) => state.userAuth);
 
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [successMessage, setSuccessMessage] = useState('');
@@ -35,8 +34,8 @@ const UserLogin = () => {
   const validateForm = () => {
     const errors: FieldErrors = {};
 
-    if (!isRequired(username)) {
-      errors.username = 'Please enter your username ...';
+    if (!isRequired(email)) {
+      errors.email = 'Please enter your username ...';
     }
 
     if (!isRequired(password)) {
@@ -58,35 +57,29 @@ const UserLogin = () => {
     }
 
     try {
-      const userData = await dispatch(loginUser({ username, password })).unwrap();
+      const loggedInUser = await dispatch(loginUser({ email, password })).unwrap();
 
-      const sessionToken = `user-${userData.id}`;
-      localStorage.setItem('userToken', sessionToken);
+      const sessionToken = `user-${loggedInUser.id}`;
+      localStorage.setItem('token', sessionToken);
 
-      setSuccessMessage('Sign Up Successfully');
-
-      // Redirect to user dashboard or home after successful login
-      setTimeout(() => {
-        navigate('/user/dashboard');
-      }, 500);
+      setSuccessMessage(`Sign In Successfully`);
     } catch {
-      // Error state handled via Redux store.
-      localStorage.removeItem('userToken');
+      localStorage.removeItem('token');
     }
   };
 
-  const handleUsernameChange = (value: string) => {
+  const handleEmailChange = (value: string) => {
     if (error) {
-      dispatch(clearUserAuthError());
+      dispatch(clearError());
     }
-    resetFieldError('username');
+    resetFieldError('email');
     setSuccessMessage('');
-    setUsername(value);
+    setEmail(value);
   };
 
   const handlePasswordChange = (value: string) => {
     if (error) {
-      dispatch(clearUserAuthError());
+      dispatch(clearError());
     }
     resetFieldError('password');
     setSuccessMessage('');
@@ -97,51 +90,57 @@ const UserLogin = () => {
 
   return (
     <div className="user-login-page">
-      <form className="user-login-form" onSubmit={handleSubmit}>
-        <h1 className="user-login-form__title">Sign Up</h1>
+      <div className="user-login-form-container">
+        <h1 className="user-login-title">🔐 Sign In</h1>
 
-        {error && <div className="user-login-form__error">{error}</div>}
-        {successMessage && <div className="user-login-form__success">{successMessage}</div>}
+        {error && <div className="user-login-error">{error}</div>}
+        {successMessage && <div className="user-login-success">{successMessage}</div>}
 
-        <div className="user-login-form__group">
-          <input
-            type="text"
-            className={`user-login-form__input ${fieldErrors.username ? 'error' : ''}`}
-            placeholder="Username here ..."
-            value={username}
-            onChange={(event) => handleUsernameChange(event.target.value)}
-            autoComplete="username"
-          />
-          {fieldErrors.username && (
-            <span className="user-login-form__field-error">{fieldErrors.username}</span>
-          )}
+        <form className="user-login-form" onSubmit={handleSubmit}>
+          <div className="user-login-field">
+            <input
+              id="email"
+              type="text"
+              className={`user-login-input ${fieldErrors.email ? 'error' : ''}`}
+              placeholder="username ..."
+              value={email}
+              onChange={(event) => handleEmailChange(event.target.value)}
+              autoComplete="email"
+              disabled={isLoading}
+            />
+            {fieldErrors.email && <span className="user-login-field-error">{fieldErrors.email}</span>}
+          </div>
+
+          <div className="user-login-field">
+            <input
+              id="password"
+              type="password"
+              className={`user-login-input ${fieldErrors.password ? 'error' : ''}`}
+              placeholder="Password ..."
+              value={password}
+              onChange={(event) => handlePasswordChange(event.target.value)}
+              autoComplete="current-password"
+              disabled={isLoading}
+            />
+            {fieldErrors.password && (
+              <span className="user-login-field-error">{fieldErrors.password}</span>
+            )}
+          </div>
+
+          <button type="submit" className="user-login-button" disabled={isLoading}>
+            <span className="user-login-button-text">
+              {isLoading ? 'Signing in...' : 'Sign In'}
+            </span>
+          </button>
+        </form>
+
+        <div className="user-login-footer">
+          Don't have account?
+          <Link to="/user/register" className="user-login-signup-link">
+            Sign Up Now
+          </Link>
         </div>
-
-        <div className="user-login-form__group">
-          <input
-            type="password"
-            className={`user-login-form__input ${fieldErrors.password ? 'error' : ''}`}
-            placeholder="Password here ..."
-            value={password}
-            onChange={(event) => handlePasswordChange(event.target.value)}
-            autoComplete="current-password"
-          />
-          {fieldErrors.password && (
-            <span className="user-login-form__field-error">{fieldErrors.password}</span>
-          )}
-        </div>
-
-        <button type="submit" className="user-login-form__button" disabled={isLoading}>
-          {isLoading ? 'Signing in...' : 'Sign Up'}
-        </button>
-
-        <div className="user-login-form__footer">
-          You have account?
-          <a href="#" className="user-login-form__footer-link">
-            Sign in
-          </a>
-        </div>
-      </form>
+      </div>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { Navigate, createBrowserRouter } from 'react-router-dom'
 import App from './App'
 import LoginPage from './pages/admin/loginPage'
 import DashboardPage from './pages/admin/DashboardPage'
@@ -6,6 +6,7 @@ import UsersPage from './pages/admin/UsersPage'
 import CategoryPage from './pages/admin/CategoryPage'
 import AdminLayout from './layouts/AdminLayout'
 import UserLoginPage from './pages/user/UserLoginPage'
+import UserRegisterPage from './pages/user/UserRegisterPage'
 import RoleSelectionPage from './pages/RoleSelectionPage'
 
 export const router = createBrowserRouter([
@@ -24,6 +25,10 @@ export const router = createBrowserRouter([
       {
         path: 'user/login',
         element: <UserLoginPage />,
+      },
+      {
+        path: 'user/register',
+        element: <UserRegisterPage />,
       },
       {
         path: 'admin',
@@ -45,7 +50,7 @@ export const router = createBrowserRouter([
       },
       {
         path: '*',
-        element: <RoleSelectionPage />,
+        element: <Navigate to="/" replace />,
       },
     ],
   },
