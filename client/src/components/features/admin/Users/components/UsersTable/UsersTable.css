@@ -1,0 +1,138 @@
+/* Users Table Container */
+.users-table-container {
+  width: 100%;
+  background: #FFFFFF;
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Table */
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Table Header */
+.users-table thead tr {
+  background: #F9FAFB;
+}
+
+.users-table th {
+  box-sizing: border-box;
+  padding: 12px 24px;
+  text-align: left;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 18px;
+  color: #667085;
+  border-bottom: 1px solid #EAECF0;
+  white-space: nowrap;
+}
+
+/* Column widths - flexible for responsive */
+.col-stt {
+  width: 60px;
+}
+
+.col-name {
+  width: auto;
+  min-width: 150px;
+}
+
+.col-email {
+  width: auto;
+  min-width: 200px;
+}
+
+.col-phone {
+  width: auto;
+  min-width: 120px;
+}
+
+.col-gender {
+  width: 100px;
+}
+
+.col-status {
+  width: 120px;
+}
+
+.col-actions {
+  width: 80px;
+  text-align: center;
+}
+
+/* Table Body */
+.users-table tbody tr {
+  border-bottom: 1px solid #EAECF0;
+  transition: background 0.15s ease;
+}
+
+.users-table tbody tr:hover {
+  background: #F9FAFB;
+}
+
+.users-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.users-table td {
+  box-sizing: border-box;
+  padding: 16px 24px;
+  border-bottom: 1px solid #EAECF0;
+}
+
+.users-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cell-text {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: #101828;
+  display: flex;
+  align-items: center;
+}
+
+/* Actions Column */
+.col-actions {
+  padding: 16px;
+  text-align: center;
+}
+
+.action-btn {
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.action-btn:hover {
+  background: #F3F4F6;
+}
+
+.action-btn.active .lock-icon {
+  color: #027A48;
+}
+
+.action-btn.deactivate .lock-icon {
+  color: #B91C1C;
+}
+
+.lock-icon {
+  flex: none;
+  stroke-width: 2;
+}

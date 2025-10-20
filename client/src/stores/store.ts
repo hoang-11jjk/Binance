@@ -1,11 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit';
 import authReducer from '../slices/admin/authSlice';
 import userAuthReducer from '../slices/user/userAuthSlice';
+import userDashboardReducer from '../slices/user/dashboardSlice';
 
 const store = configureStore({
     reducer: {
         auth: authReducer,
         userAuth: userAuthReducer,
+        userDashboard: userDashboardReducer,
     },
 });
 

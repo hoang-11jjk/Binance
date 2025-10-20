@@ -1,0 +1,64 @@
+/* Status Badge */
+.status-badge {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 2px 8px 2px 6px;
+  gap: 6px;
+  height: 22px;
+  border-radius: 16px;
+  mix-blend-mode: multiply;
+  width: fit-content;
+}
+
+.status-badge.active {
+  background: #ECFDF3;
+}
+
+.status-badge.deactivate {
+  background: #FEF2F2;
+}
+
+.status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex: none;
+}
+
+.status-dot::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: 1px;
+  top: 1px;
+  border-radius: 50%;
+}
+
+.status-badge.active .status-dot::after {
+  background: #12B76A;
+}
+
+.status-badge.deactivate .status-dot::after {
+  background: #EF4444;
+}
+
+.status-text {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  flex: none;
+}
+
+.status-badge.active .status-text {
+  color: #027A48;
+}
+
+.status-badge.deactivate .status-text {
+  color: #B91C1C;
+}

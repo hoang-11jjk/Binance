@@ -1,7 +1,7 @@
 {
   "admins": [
     {
-      "id": 1,
+      "id": "1",
       "fullName": "Nguyễn Văn A",
       "email": "nguyenvana@gmail.com",
       "password": "123456",
@@ -10,7 +10,7 @@
       "status": true
     },
     {
-      "id": 2,
+      "id": "2",
       "fullName": "Phạm Thị B",
       "email": "phamthib@gmail.com",
       "password": "123456",
@@ -19,24 +19,132 @@
       "status": true
     }
   ],
-"users": [
+  "users": [
     {
-        "id": 1,
-        "fullName": "Nguyễn Văn A",
-        "email": "nguyenvana@gmail.com",
-        "password": "123456",
-        "phone": "0987654321",
-        "gender": true,
-        "status": true
+      "id": "1",
+      "fullName": "Nguyễn Văn A",
+      "email": "nguyenvana@gmail.com",
+      "password": "123456",
+      "phone": "0987654321",
+      "gender": true,
+      "status": true
     },
     {
-        "id": 2,
-        "fullName": "Phạm Thị B",
-        "email": "phamthib@gmail.com",
-        "password": "123456",
-        "phone": "0987654321",
-        "gender": false,
-        "status": true
+      "id": "2",
+      "fullName": "Phạm Thị B",
+      "email": "phamthib@gmail.com",
+      "password": "123456",
+      "phone": "0987654321",
+      "gender": false,
+      "status": true
+    },
+    {
+      "id": "5e0f",
+      "fullName": "Hoang",
+      "email": "Hoang",
+      "password": "15122004",
+      "phone": "",
+      "gender": true,
+      "status": true
+    },
+    {
+      "id": "36d9",
+      "fullName": "hoang15122004@gmail.com",
+      "email": "hoang15122004@gmail.com",
+      "password": "15122004",
+      "phone": "",
+      "gender": true,
+      "status": true
+    },
+    {
+      "id": "7c3e",
+      "fullName": "Trần Minh C",
+      "email": "tranminhc@gmail.com",
+      "password": "123456",
+      "phone": "0912345678",
+      "gender": true,
+      "status": true
+    },
+    {
+      "id": "a921",
+      "fullName": "Lê Thị D",
+      "email": "lethid@gmail.com",
+      "password": "123456",
+      "phone": "0981122334",
+      "gender": false,
+      "status": true
+    },
+    {
+      "id": "f04b",
+      "fullName": "Phạm Văn E",
+      "email": "phamvane@gmail.com",
+      "password": "123456",
+      "phone": "0977654321",
+      "gender": true,
+      "status": true
+    },
+    {
+      "id": "9d72",
+      "fullName": "Ngô Thị F",
+      "email": "ngothif@gmail.com",
+      "password": "123456",
+      "phone": "0902233445",
+      "gender": false,
+      "status": true
+    },
+    {
+      "id": "c58a",
+      "fullName": "Đỗ Văn G",
+      "email": "dovang@gmail.com",
+      "password": "123456",
+      "phone": "0934567890",
+      "gender": true,
+      "status": true
+    },
+    {
+      "id": "e1f3",
+      "fullName": "Bùi Thị H",
+      "email": "buithih@gmail.com",
+      "password": "123456",
+      "phone": "0969988776",
+      "gender": false,
+      "status": true
+    },
+    {
+      "id": "2b6d",
+      "fullName": "Vũ Văn I",
+      "email": "vuvani@gmail.com",
+      "password": "123456",
+      "phone": "0324567890",
+      "gender": true,
+      "status": true
+    },
+    {
+      "id": "8fa0",
+      "fullName": "Phan Thị K",
+      "email": "phanthik@gmail.com",
+      "password": "123456",
+      "phone": "0341122334",
+      "gender": false,
+      "status": true
+    },
+    {
+      "id": "d3c4",
+      "fullName": "Đặng Văn L",
+      "email": "dangvanl@gmail.com",
+      "password": "123456",
+      "phone": "0356677889",
+      "gender": true,
+      "status": true
+    },
+    {
+      "id": "6e19",
+      "fullName": "Hoàng Thị M",
+      "email": "hoangthim@gmail.com",
+      "password": "123456",
+      "phone": "0382233445",
+      "gender": false,
+      "status": true
     }
-]
+  ]
 }
