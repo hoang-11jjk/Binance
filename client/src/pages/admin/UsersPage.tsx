@@ -8,7 +8,7 @@ import {
   selectDashboardStatus,
   selectDashboardUsers,
   updateUserStatus,
-} from '../../slices/user/dashboardSlice';
+} from '../../slices/admin/userSlice';
 
 const ITEMS_PER_PAGE = 8;
 

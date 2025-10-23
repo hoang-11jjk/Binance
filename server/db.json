@@ -146,5 +146,89 @@
       "gender": false,
       "status": true
     }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Tiết kiệm",
+      "imageUrl": "https://res.cloudinary.com/demo/image/upload/v1690000000/savings.png",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Ăn uống",
+      "imageUrl": "https://res.cloudinary.com/demo/image/upload/v1690000000/dining.png",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "Giải trí",
+      "imageUrl": "https://res.cloudinary.com/demo/image/upload/v1690000000/entertainment.png",
+      "active": false
+    }
+  ],
+  "monthlyCategories": [
+    {
+      "id": 1,
+      "month": "2025-09-30",
+      "balence": 30000,
+      "userId": "1",
+      "categories": [
+        {
+          "id": 1,
+          "categoryId": 1,
+          "budget": 2000
+        },
+        {
+          "id": 2,
+          "categoryId": 3,
+          "budget": 4000
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "month": "2025-10-31",
+      "balence": 45000,
+      "userId": "1",
+      "categories": [
+        {
+          "id": 1,
+          "categoryId": 1,
+          "budget": 2500
+        },
+        {
+          "id": 2,
+          "categoryId": 2,
+          "budget": 5000
+        }
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "createdDate": "2025-10-01",
+      "total": 150000,
+      "description": "Tiền đi chơi",
+      "categoryId": 3,
+      "monthlyCategoryId": 1
+    },
+    {
+      "id": 2,
+      "createdDate": "2025-10-05",
+      "total": 500000,
+      "description": "Đóng tiền nhà",
+      "categoryId": 2,
+      "monthlyCategoryId": 2
+    },
+    {
+      "id": 3,
+      "createdDate": "2025-10-08",
+      "total": 90000,
+      "description": "Ăn tối cùng bạn",
+      "categoryId": 1,
+      "monthlyCategoryId": 2
+    }
   ]
 }

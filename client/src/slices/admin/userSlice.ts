@@ -5,13 +5,13 @@ import { getAllUsers } from '../../components/features/admin/Users/services/user
 
 type RequestStatus = 'idle' | 'loading' | 'succeeded' | 'failed';
 
-interface UserDashboardState {
+interface UserState {
   users: User[];
   status: RequestStatus;
   error: string | null;
 }
 
-const initialState: UserDashboardState = {
+const initialState: UserState = {
   users: [],
   status: 'idle',
   error: null,

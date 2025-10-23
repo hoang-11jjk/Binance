@@ -1,12 +1,23 @@
+import { SearchBar } from "../../components/features/admin/Users/components";
+import AddButton from "../../components/features/admin/Users/components/AddButton/AddButton";
+import CateTable from "../../components/features/admin/Users/components/CateTable/CateTable";
+import { useState } from "react";
+
 const CategoryPage = () => {
+  const [query, setQuery] = useState('');
+
   return (
-    <div style={{ padding: '24px' }}>
-      <h1 style={{ fontSize: '24px', fontWeight: '700', marginBottom: '16px' }}>
-        Category Management
-      </h1>
-      <p style={{ color: '#6B7280' }}>
-        Category page - chức năng sẽ được triển khai sau
-      </p>
+    <div className="min-h-screen bg-gray-50">
+      <div className="p-10">
+        <div className="flex justify-between items-center mb-6">
+          <AddButton />
+          <SearchBar value={query} onChange={setQuery} placeholder="Search category..." />
+        </div>
+
+        <div className="bg-white rounded-lg shadow-sm p-6">
+          <CateTable />
+        </div>
+      </div>
     </div>
   );
 };
