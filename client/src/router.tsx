@@ -5,9 +5,15 @@ import DashboardPage from './pages/admin/DashboardPage'
 import UsersPage from './pages/admin/UsersPage'
 import CategoryPage from './pages/admin/CategoryPage'
 import AdminLayout from './layouts/admin'
+import UserLayout from './layouts/user'
 import UserLoginPage from './pages/user/UserLoginPage'
 import UserRegisterPage from './pages/user/UserRegisterPage'
+import UserInformationPage from './pages/user/UserInformationPage'
+import UserCategoryPage from './pages/user/UserCategoryPage'
+import UserHistoryPage from './pages/user/UserHistoryPage'
 import RoleSelectionPage from './pages/RoleSelectionPage'
+import RequireAdminAuth from './components/routes/RequireAdminAuth'
+import RequireUserAuth from './components/routes/RequireUserAuth'
 
 export const router = createBrowserRouter([
   {
@@ -31,8 +37,38 @@ export const router = createBrowserRouter([
         element: <UserRegisterPage />,
       },
       {
+        path: 'user',
+        element: (
+          <RequireUserAuth>
+            <UserLayout />
+          </RequireUserAuth>
+        ),
+        children: [
+          {
+            index: true,
+            element: <UserInformationPage />,
+          },
+          {
+            path: 'information',
+            element: <UserInformationPage />,
+          },
+          {
+            path: 'categories',
+            element: <UserCategoryPage />,
+          },
+          {
+            path: 'history',
+            element: <UserHistoryPage />,
+          },
+        ],
+      },
+      {
         path: 'admin',
-        element: <AdminLayout />,
+        element: (
+          <RequireAdminAuth>
+            <AdminLayout />
+          </RequireAdminAuth>
+        ),
         children: [
           {
             path: 'dashboard',

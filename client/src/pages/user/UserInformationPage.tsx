@@ -1,5 +1,11 @@
-/**
- * TODO: Page shell for the user information dashboard tab.
- * Compose `UserLayout` with `Information` feature modules here when ready.
- */
-export {};
+import ProfileForm from '../../components/features/user/Information/components/ProfileForm/ProfileForm';
+
+const UserInformationPage = () => {
+  return(
+   <div>
+    <ProfileForm />
+  </div>
+  );
+};
+
+export default UserInformationPage;

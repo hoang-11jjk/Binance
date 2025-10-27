@@ -1,8 +1,8 @@
-import { type FormEvent, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { type FormEvent, useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import '../../assets/css/user/login.css';
 import { useAppDispatch, useAppSelector } from '../../hooks/useRedux';
-import { clearError, loginUser } from '../../slices/user/userAuthSlice';
+import { clearError, loginUser, logout } from '../../slices/user/userAuthSlice';
 import { hasMinLength, isRequired } from '../../utils/validation';
 
 interface FieldErrors {
@@ -13,11 +13,18 @@ interface FieldErrors {
 const UserLogin = () => {
   const dispatch = useAppDispatch();
   const { status, error } = useAppSelector((state) => state.userAuth);
+  const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [successMessage, setSuccessMessage] = useState('');
+
+  useEffect(() => {
+    localStorage.removeItem('token');
+    dispatch(logout());
+    dispatch(clearError());
+  }, [dispatch]);
 
   const resetFieldError = (field: keyof FieldErrors) => {
     setFieldErrors((prev) => {
@@ -63,6 +70,7 @@ const UserLogin = () => {
       localStorage.setItem('token', sessionToken);
 
       setSuccessMessage(`Sign In Successfully`);
+      navigate('/user', { replace: true });
     } catch {
       localStorage.removeItem('token');
     }

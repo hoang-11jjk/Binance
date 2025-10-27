@@ -1,14 +1,35 @@
-import ActionButton from '../ActionButton/ActionButton';
-import StatusBadge from '../StatusBadge/StatusBadge';
+import type { FC } from 'react';
+import ActionButton from '../../../../../ui/ActionButton/ActionButton';
+import StatusBadge from '../../../../../ui/StatusBadge/StatusBadge';
+import type { Category } from '../../../../../../types/category/categoryType';
 
+type CateTableProps = {
+  categories: Category[];
+  startIndex?: number;
+  isLoading?: boolean;
+  hasData?: boolean;
+  onBlock?: (category: Category) => void;
+  onUnblock?: (category: Category) => void;
+  mutatingCategoryId?: string | null;
+};
 
+const CateTable: FC<CateTableProps> = ({
+  categories,
+  startIndex = 0,
+  isLoading = false,
+  hasData = false,
+  onBlock,
+  onUnblock,
+  mutatingCategoryId = null,
+}) => {
+  const renderPlaceholderRow = (message: string) => (
+    <tr>
+      <td colSpan={5} className="py-6 text-center text-sm text-slate-500">
+        {message}
+      </td>
+    </tr>
+  );
 
-const rows = [
-  { id: 1, name: "Tiền tích lũy", icon: "$", active: true },
-  { id: 2, name: "Tiền xăng", icon: "⛽", active: false }
-];
-
-export default function CateTable() {
   return (
     <div className="w-full overflow-x-auto">
       <table className="w-full table-auto">
@@ -22,33 +43,64 @@ export default function CateTable() {
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100">
-          {rows.map((r, idx) => (
-            <tr key={r.id} className="text-slate-700">
-              <td className="py-5">{idx + 1}</td>
-              <td className="py-5 font-medium">{r.name}</td>
-              <td className="py-5">
-                <span className="text-3xl leading-none">{r.icon}</span>
-                {/* thay icon bằng <img className="h-8 w-8" src="..." alt="" /> nếu dùng ảnh */}
-              </td>
-              <td className="py-5">
-                <StatusBadge status={r.active ? 'Active' : 'Deactivate'} />
-              </td>
-              <td className="py-5">
-                <div className="flex items-center gap-2">
-                  <ActionButton color="orange">Edit</ActionButton>
-                  {r.active ? (
-                    <ActionButton color="rose">Block</ActionButton>
+          {isLoading && categories.length === 0 && renderPlaceholderRow('Dang tai du lieu danh muc...')}
+          {!isLoading &&
+            categories.length === 0 &&
+            renderPlaceholderRow(hasData ? 'Khong co danh muc o trang nay.' : 'Khong tim thay danh muc phu hop.')}
+
+          {categories.map((category, idx) => {
+            const isMutating = mutatingCategoryId === category.id;
+            const isActive = category.status === 'Active';
+
+            return (
+              <tr key={category.id} className="text-slate-700">
+                <td className="py-5">{startIndex + idx + 1}</td>
+                <td className="py-5 font-medium">{category.name}</td>
+                <td className="py-5">
+                  {category.imageUrl ? (
+                    <img
+                      className="h-10 w-10 object-cover rounded"
+                      src={category.imageUrl}
+                      alt={category.name}
+                    />
                   ) : (
-                    <ActionButton color="green">UnBlock</ActionButton>
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded bg-slate-100 text-slate-400 text-sm">
+                      N/A
+                    </span>
                   )}
-                </div>
-              </td>
-            </tr>
-          ))}
+                </td>
+                <td className="py-5">
+                  <StatusBadge status={category.status} />
+                </td>
+                <td className="py-5">
+                  <div className="flex items-center gap-2">
+                    <ActionButton color="orange">Edit</ActionButton>
+                    {isActive ? (
+                      <ActionButton
+                        color="rose"
+                        disabled={isMutating}
+                        onClick={() => onBlock?.(category)}
+                      >
+                        {isMutating ? 'Blocking...' : 'Block'}
+                      </ActionButton>
+                    ) : (
+                      <ActionButton
+                        color="green"
+                        disabled={isMutating}
+                        onClick={() => onUnblock?.(category)}
+                      >
+                        {isMutating ? 'Unblocking...' : 'Unblock'}
+                      </ActionButton>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
   );
-}
+};
 
-
+export default CateTable;

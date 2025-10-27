@@ -1,6 +1,6 @@
 import React from 'react';
 import { LockKeyhole, LockKeyholeOpen } from 'lucide-react';
-import StatusBadge from '../StatusBadge/StatusBadge';
+import StatusBadge from '../../../../../ui/StatusBadge/StatusBadge';
 import './UsersTable.css';
 
 export interface User {
@@ -16,9 +16,10 @@ type Props = {
   users: User[];
   onAction?: (userId: string, action: 'lock' | 'unlock') => void;
   startIndex?: number;
+  mutatingUserId?: string | null;
 };
 
-const UsersTable: React.FC<Props> = ({ users, onAction, startIndex = 0 }) => {
+const UsersTable: React.FC<Props> = ({ users, onAction, startIndex = 0, mutatingUserId = null }) => {
   return (
     <div className="users-table-container">
       <table className="users-table">
@@ -56,9 +57,12 @@ const UsersTable: React.FC<Props> = ({ users, onAction, startIndex = 0 }) => {
               </td>
               <td className="col-actions">
                 <button
-                  className={`action-btn ${user.status.toLowerCase()}`}
+                  className={`action-btn ${user.status.toLowerCase()} ${
+                    mutatingUserId === user.id ? 'disabled' : ''
+                  }`}
                   onClick={() => onAction?.(user.id, user.status === 'Active' ? 'lock' : 'unlock')}
                   title={user.status === 'Active' ? 'Lock user' : 'Unlock user'}
+                  disabled={mutatingUserId === user.id}
                 >
                   {user.status === 'Active' ? (
                     <LockKeyholeOpen className="lock-icon" size={20} />

@@ -1,29 +1,35 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SearchBar, UsersTable, Pagination } from '../../components/features/admin/Users/components';
+import ModalConfirmWarning from '../../components/ui/ModalConfirmWarning/ModalConfirmWarning';
 import '../../assets/css/admin/Users.css';
 import { useAppDispatch, useAppSelector } from '../../hooks/useRedux';
 import {
-  fetchDashboardUsers,
-  selectDashboardError,
-  selectDashboardStatus,
-  selectDashboardUsers,
+  fetchUsers,
+  selectUserError,
+  selectUserStatus,
+  selectUsers,
   updateUserStatus,
 } from '../../slices/admin/userSlice';
+import type { User } from '../../components/features/admin/Users/components';
 
 const ITEMS_PER_PAGE = 8;
 
 const UsersPage = () => {
   const dispatch = useAppDispatch();
-  const users = useAppSelector(selectDashboardUsers);
-  const status = useAppSelector(selectDashboardStatus);
-  const error = useAppSelector(selectDashboardError);
+  const users = useAppSelector(selectUsers);
+  const status = useAppSelector(selectUserStatus);
+  const error = useAppSelector(selectUserError);
 
   const [query, setQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
+  const [pendingUser, setPendingUser] = useState<User | null>(null);
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [mutatingUserId, setMutatingUserId] = useState<string | null>(null);
+  const [mutationError, setMutationError] = useState<string | null>(null);
 
   useEffect(() => {
     if (status === 'idle') {
-      void dispatch(fetchDashboardUsers());
+      void dispatch(fetchUsers());
     }
   }, [dispatch, status]);
 
@@ -55,8 +61,52 @@ const UsersPage = () => {
     }
   }, [currentPage, totalPages]);
 
+  const performStatusUpdate = async (targetUser: User, action: 'lock' | 'unlock') => {
+    setMutatingUserId(targetUser.id);
+    setMutationError(null);
+    try {
+      await dispatch(updateUserStatus({ userId: targetUser.id, action })).unwrap();
+      if (action === 'lock') {
+        setIsConfirmOpen(false);
+        setPendingUser(null);
+      }
+    } catch (err) {
+      setMutationError(
+        typeof err === 'string' ? err : 'Khong the cap nhat nguoi dung. Vui long thu lai.'
+      );
+    } finally {
+      setMutatingUserId(null);
+    }
+  };
+
   const handleAction = (userId: string, action: 'lock' | 'unlock') => {
-    dispatch(updateUserStatus({ userId, action }));
+    const targetUser = users.find((user) => user.id === userId);
+    if (!targetUser) {
+      return;
+    }
+
+    if (action === 'lock') {
+      setMutationError(null);
+      setPendingUser(targetUser);
+      setIsConfirmOpen(true);
+      return;
+    }
+
+    void performStatusUpdate(targetUser, action);
+  };
+
+  const handleCancelLock = () => {
+    setIsConfirmOpen(false);
+    setPendingUser(null);
+    setMutatingUserId(null);
+  };
+
+  const handleConfirmLock = () => {
+    if (!pendingUser) {
+      return;
+    }
+
+    void performStatusUpdate(pendingUser, 'lock');
   };
 
   const handleSearchChange = (newQuery: string) => {
@@ -75,7 +125,12 @@ const UsersPage = () => {
           <p className="admin-users-message admin-users-message__error">{error}</p>
         )}
 
-        <UsersTable users={currentUsers} onAction={handleAction} startIndex={startIndex} />
+        <UsersTable
+          users={currentUsers}
+          onAction={handleAction}
+          startIndex={startIndex}
+          mutatingUserId={mutatingUserId}
+        />
 
         {filteredUsers.length === 0 && status === 'succeeded' && (
           <p className="admin-users-message">Khong tim thay nguoi dung phu hop.</p>
@@ -84,7 +139,20 @@ const UsersPage = () => {
         {totalPages > 1 && filteredUsers.length > 0 && (
           <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
         )}
+        {mutationError && <p className="admin-users-message admin-users-message__error">{mutationError}</p>}
       </div>
+
+      {isConfirmOpen && pendingUser && (
+        <ModalConfirmWarning
+          title="Deactivate user"
+          description={`Ban chac chan muon khoa nguoi dung "${pendingUser.name}"?`}
+          confirmText="Deactivate"
+          cancelText="Cancel"
+          onCancel={handleCancelLock}
+          onConfirm={handleConfirmLock}
+          confirmLoading={mutatingUserId === pendingUser.id}
+        />
+      )}
     </div>
   );
 };

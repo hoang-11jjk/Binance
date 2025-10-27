@@ -1,8 +1,9 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import apiRequest from '../../api/apiRequest';
 
-interface UserType {
-  id: number;
+export interface UserType {
+  id: string | number;
   fullName: string;
   email: string;
   password: string;
@@ -104,6 +105,9 @@ const userAuthSlice = createSlice({
     clearError: (state) => {
       state.error = null;
     },
+    setUser: (state, action: PayloadAction<UserType | null>) => {
+      state.user = action.payload;
+    },
   },
   extraReducers: (builder) => {
     // Register
@@ -143,6 +147,6 @@ const userAuthSlice = createSlice({
   },
 });
 
-export const { logout, clearError } = userAuthSlice.actions;
+export const { logout, clearError, setUser } = userAuthSlice.actions;
 export { registerUser, loginUser };
 export default userAuthSlice.reducer;

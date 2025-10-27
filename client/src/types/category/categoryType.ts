@@ -1,22 +1,22 @@
 export interface CategoryApiResponse {
-  id: number;
+  id: string | number;
   name: string;
   imageUrl?: string;
   active: boolean;
 }
 
 export interface Category {
-  id: number;
+  id: string;
   name: string;
   imageUrl: string;
-  status: 'Active' | 'Deactivate';
+  status: "Active" | "Blocked";
 }
 
 export const mapCategoryApiToCategory = (apiCategory: CategoryApiResponse): Category => ({
-  id: apiCategory.id,
-  name: apiCategory.name ?? '',
-  imageUrl: apiCategory.imageUrl ?? '',
-  status: apiCategory.active ? 'Active' : 'Deactivate',
+  id: String(apiCategory.id),
+  name: apiCategory.name ?? "",
+  imageUrl: apiCategory.imageUrl ?? "",
+  status: apiCategory.active ? "Active" : "Blocked",
 });
 
 export const mapCategoriesApiToCategories = (

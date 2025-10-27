@@ -149,27 +149,36 @@
   ],
   "categories": [
     {
-      "id": 1,
-      "name": "Tiết kiệm",
-      "imageUrl": "https://res.cloudinary.com/demo/image/upload/v1690000000/savings.png",
+      "id": "1",
+      "name": "Tiền đi học",
+      "imageUrl": "duong-dan-anh",
+      "status": true,
       "active": true
     },
     {
-      "id": 2,
-      "name": "Ăn uống",
-      "imageUrl": "https://res.cloudinary.com/demo/image/upload/v1690000000/dining.png",
+      "id": "2",
+      "name": "Tiền nhà",
+      "imageUrl": "duong-dan-anh",
+      "status": true,
       "active": true
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Giải trí",
-      "imageUrl": "https://res.cloudinary.com/demo/image/upload/v1690000000/entertainment.png",
-      "active": false
+      "imageUrl": "duong-dan-anh",
+      "status": true,
+      "active": true
+    },
+    {
+      "id": "6a80",
+      "name": "Tiền Quần",
+      "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761219617/qltc/categories/tkaix9plejmty2ihzr0r.png",
+      "active": true
     }
   ],
   "monthlyCategories": [
     {
-      "id": 1,
+      "id": "1",
       "month": "2025-09-30",
       "balence": 30000,
       "userId": "1",
@@ -187,7 +196,7 @@
       ]
     },
     {
-      "id": 2,
+      "id": "2",
       "month": "2025-10-31",
       "balence": 45000,
       "userId": "1",
@@ -207,7 +216,7 @@
   ],
   "transactions": [
     {
-      "id": 1,
+      "id": "1",
       "createdDate": "2025-10-01",
       "total": 150000,
       "description": "Tiền đi chơi",
@@ -215,7 +224,7 @@
       "monthlyCategoryId": 1
     },
     {
-      "id": 2,
+      "id": "2",
       "createdDate": "2025-10-05",
       "total": 500000,
       "description": "Đóng tiền nhà",
@@ -223,7 +232,7 @@
       "monthlyCategoryId": 2
     },
     {
-      "id": 3,
+      "id": "3",
       "createdDate": "2025-10-08",
       "total": 90000,
       "description": "Ăn tối cùng bạn",

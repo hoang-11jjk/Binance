@@ -3,7 +3,7 @@ import api from "./axiosInstance"
 
 const apiRequest = async<T>(
     url: string,
-    method: 'GET' | 'POST' | 'PUT' | 'DELETE',
+    method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH',
     data?: unknown
 ): Promise<T> => {
     const res: AxiosResponse<T> = await api({

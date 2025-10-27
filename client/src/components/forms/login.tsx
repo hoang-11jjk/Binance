@@ -2,7 +2,7 @@ import { type FormEvent, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../../assets/css/admin/login.css';
 import { useAppDispatch, useAppSelector } from '../../hooks/useRedux';
-import { clearAuthError, loginAdmin } from '../../slices/admin/authSlice';
+import { clearAuthError, loginAdmin, logout } from '../../slices/admin/authSlice';
 import { hasMinLength, isRequired, isValidEmail } from '../../utils/validation';
 
 interface FieldErrors {
@@ -20,6 +20,11 @@ const Login = () => {
   const [rememberMe, setRememberMe] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [successMessage, setSuccessMessage] = useState('');
+
+  useEffect(() => {
+    localStorage.removeItem('token');
+    dispatch(logout());
+  }, [dispatch]);
 
   useEffect(() => {
     const savedEmail = localStorage.getItem('rememberedAdminEmail');
