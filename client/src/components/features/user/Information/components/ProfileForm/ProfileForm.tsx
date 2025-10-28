@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import ChangeInforform from '../../../../../forms/ChangeInforform';
+import ChangePasswordForm, {
+  type ChangePasswordPayload,
+} from '../../../../../forms/ChangePasswordForm';
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks/useRedux';
 import { setUser } from '../../../../../../slices/user/userAuthSlice';
 import {
   updateUserInformation,
+  updateUserPassword,
   type UpdateUserInformationPayload,
 } from '../../services/userInformationService';
 
@@ -14,6 +18,9 @@ const  ProfileForm = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [isPasswordSubmitting, setIsPasswordSubmitting] = useState(false);
+  const [passwordSubmitError, setPasswordSubmitError] = useState<string | null>(null);
 
   const handleOpenModal = () => {
     setSubmitError(null);
@@ -45,6 +52,44 @@ const  ProfileForm = () => {
       setSubmitError(message);
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleOpenPasswordModal = () => {
+    setPasswordSubmitError(null);
+    setIsPasswordModalOpen(true);
+  };
+
+  const handleClosePasswordModal = () => {
+    if (!isPasswordSubmitting) {
+      setIsPasswordModalOpen(false);
+    }
+  };
+
+  const handlePasswordSubmit = async ({ oldPassword, newPassword }: ChangePasswordPayload) => {
+    if (!user) {
+      return;
+    }
+
+    if (user.password !== oldPassword) {
+      setPasswordSubmitError('Current password is incorrect.');
+      return;
+    }
+
+    try {
+      setIsPasswordSubmitting(true);
+      setPasswordSubmitError(null);
+
+      const updatedUser = await updateUserPassword(user.id, { password: newPassword });
+      dispatch(setUser(updatedUser));
+
+      setIsPasswordModalOpen(false);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Unable to update password. Please try again.';
+      setPasswordSubmitError(message);
+    } finally {
+      setIsPasswordSubmitting(false);
     }
   };
 
@@ -126,6 +171,7 @@ const  ProfileForm = () => {
         </button>
         <button
           type="button"
+          onClick={handleOpenPasswordModal}
           className="rounded-2xl border-2 border-indigo-500 bg-indigo-50 px-6 py-4 font-semibold text-indigo-600 transition hover:bg-indigo-100 active:scale-[0.99]"
         >
           Change Password
@@ -144,6 +190,15 @@ const  ProfileForm = () => {
           onSubmit={handleSubmit}
           isSubmitting={isSubmitting}
           errorMessage={submitError}
+        />
+      )}
+      {isPasswordModalOpen && (
+        <ChangePasswordForm
+          currentPassword={user.password}
+          onClose={handleClosePasswordModal}
+          onSubmit={handlePasswordSubmit}
+          isSubmitting={isPasswordSubmitting}
+          errorMessage={passwordSubmitError}
         />
       )}
     </section>

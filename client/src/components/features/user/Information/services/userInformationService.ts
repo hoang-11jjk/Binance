@@ -8,6 +8,10 @@ export type UpdateUserInformationPayload = {
   gender: boolean;
 };
 
+export type UpdateUserPasswordPayload = {
+  password: string;
+};
+
 export const getUserInformation = async (userId: string | number): Promise<UserType> => {
   const response = await apiRequest<UserType>(`users/${userId}`, 'GET');
   return response;
@@ -21,7 +25,16 @@ export const updateUserInformation = async (
   return response;
 };
 
+export const updateUserPassword = async (
+  userId: string | number,
+  payload: UpdateUserPasswordPayload
+): Promise<UserType> => {
+  const response = await apiRequest<UserType>(`users/${userId}`, 'PATCH', payload);
+  return response;
+};
+
 export default {
   getUserInformation,
   updateUserInformation,
+  updateUserPassword,
 };

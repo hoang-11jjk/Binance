@@ -24,7 +24,7 @@
       "id": "1",
       "fullName": "Nguyễn Văn A",
       "email": "nguyenvana@gmail.com",
-      "password": "123456",
+      "password": "15122004",
       "phone": "0987654321",
       "gender": true,
       "status": true
@@ -179,8 +179,8 @@
   "monthlyCategories": [
     {
       "id": "1",
-      "month": "2025-09-30",
-      "balence": 30000,
+      "month": "2025-02-01",
+      "balence": 0,
       "userId": "1",
       "categories": [
         {
@@ -193,12 +193,13 @@
           "categoryId": 3,
           "budget": 4000
         }
-      ]
+      ],
+      "totalBudget": 30000
     },
     {
       "id": "2",
-      "month": "2025-10-31",
-      "balence": 45000,
+      "month": "2025-10-01",
+      "balence": 0,
       "userId": "1",
       "categories": [
         {
@@ -210,8 +211,14 @@
           "id": 2,
           "categoryId": 2,
           "budget": 5000
+        },
+        {
+          "id": "dc7c9d20-ed79-415b-a143-35a13dacf726",
+          "categoryId": "3",
+          "budget": 10000
         }
-      ]
+      ],
+      "totalBudget": 500000
     }
   ],
   "transactions": [
