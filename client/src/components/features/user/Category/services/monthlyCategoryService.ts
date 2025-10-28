@@ -183,6 +183,20 @@ export const saveCategoryEntry = async ({
   });
 };
 
+export const removeCategoryEntry = async (
+  recordId: string | number,
+  categoryEntryId: string | number
+): Promise<MonthlyCategoryRecord> => {
+  const record = await apiRequest<MonthlyCategoryRecord>(`monthlyCategories/${recordId}`, 'GET');
+  const currentItems = Array.isArray(record.categories) ? [...record.categories] : [];
+
+  const filtered = currentItems.filter((item) => String(item.id) !== String(categoryEntryId));
+
+  return apiRequest<MonthlyCategoryRecord>(`monthlyCategories/${recordId}`, 'PATCH', {
+    categories: filtered,
+  });
+};
+
 export const mapRecordToBudgets = (
   record: MonthlyCategoryRecord | null,
   categories: CategoryRecord[]
@@ -230,6 +244,7 @@ export default {
   getMonthlyCategoryRecord,
   ensureMonthlyCategoryRecord,
   saveCategoryEntry,
+  removeCategoryEntry,
   mapRecordToBudgets,
   getUnusedCategories,
 };

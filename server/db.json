@@ -174,6 +174,12 @@
       "name": "Tiền Quần",
       "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761219617/qltc/categories/tkaix9plejmty2ihzr0r.png",
       "active": true
+    },
+    {
+      "id": "7292",
+      "name": "đi chơi",
+      "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761614695/qltc/categories/hlkrs5e9krvalvlia7vz.jpg",
+      "active": false
     }
   ],
   "monthlyCategories": [
@@ -203,11 +209,6 @@
       "userId": "1",
       "categories": [
         {
-          "id": 1,
-          "categoryId": 1,
-          "budget": 2500
-        },
-        {
           "id": 2,
           "categoryId": 2,
           "budget": 5000
@@ -215,6 +216,11 @@
         {
           "id": "dc7c9d20-ed79-415b-a143-35a13dacf726",
           "categoryId": "3",
+          "budget": 10000
+        },
+        {
+          "id": "70580dda-ddf9-4680-bab8-dec11127a607",
+          "categoryId": "1",
           "budget": 10000
         }
       ],
@@ -245,6 +251,14 @@
       "description": "Ăn tối cùng bạn",
       "categoryId": 1,
       "monthlyCategoryId": 2
+    },
+    {
+      "id": "9aa4",
+      "categoryId": "3",
+      "total": 12000,
+      "description": "chơi nét",
+      "createdDate": "2025-10-28",
+      "monthlyCategoryId": "2"
     }
   ]
 }

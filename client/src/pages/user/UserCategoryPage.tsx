@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import CategoryToolbar from '../../components/features/user/Category/components/CategoryToolbar/CategoryToolbar';
 import CategoryCard from '../../components/features/user/Category/components/CategoryCard/CategoryCard';
+import ModalConfirmDanger from '../../components/ui/ModalConfirmDanger/ModalConfirmDanger';
 import { useAppSelector } from '../../hooks/useRedux';
 import {
   listCategories,
@@ -9,6 +10,7 @@ import {
   saveCategoryEntry,
   type CategoryRecord,
   type CategoryBudget,
+  removeCategoryEntry,
 } from '../../components/features/user/Category/services/monthlyCategoryService';
 import {
   getStoredBudgetMonth,
@@ -36,6 +38,10 @@ export default function UserCategoryPage() {
   const [isFetching, setIsFetching] = useState<boolean>(false);
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>('');
+  const [budgetInput, setBudgetInput] = useState<string>('');
+  const [editingEntry, setEditingEntry] = useState<CategoryBudget | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<CategoryBudget | null>(null);
 
   const monthKeyRef = useRef<string>(monthKey);
 
@@ -48,6 +54,7 @@ export default function UserCategoryPage() {
       setCategories([]);
       setCategoryBudgets([]);
       setErrorMessage(null);
+      setPendingDelete(null);
       return;
     }
 
@@ -80,6 +87,10 @@ export default function UserCategoryPage() {
         setCategories(categoryList);
         setCategoryBudgets(mapRecordToBudgets(record, categoryList));
         setErrorMessage(null);
+        setEditingEntry(null);
+        setSelectedCategoryId('');
+        setBudgetInput('');
+        setPendingDelete(null);
       } catch (error) {
         if (!isMounted) {
           return;
@@ -132,40 +143,121 @@ export default function UserCategoryPage() {
     return unsubscribe;
   }, [user]);
 
-  const handleAddCategory = async (categoryId: string, budget: number) => {
+  const handleSubmitCategory = async () => {
     if (!user) {
-      throw new Error('Vui long dang nhap de them danh muc.');
+      window.alert('Vui long dang nhap de them danh muc.');
+      return;
     }
 
     if (!monthKey) {
-      throw new Error('Khong the xac dinh thang hien tai.');
+      window.alert('Khong the xac dinh thang hien tai.');
+      return;
     }
 
-    if (!categoryId) {
-      throw new Error('Vui long chon danh muc truoc khi them.');
+    const trimmedCategoryId = selectedCategoryId.trim();
+    const digitsOnly = budgetInput.trim();
+    const parsedBudget = Number(digitsOnly);
+
+    if (!trimmedCategoryId) {
+      window.alert('Vui long chon danh muc.');
+      return;
+    }
+
+    if (!digitsOnly || Number.isNaN(parsedBudget) || parsedBudget <= 0) {
+      window.alert('Vui long nhap han muc hop le.');
+      return;
     }
 
     if (categories.length === 0) {
-      throw new Error('Khong co danh muc hop le de them.');
+      window.alert('Khong co danh muc hop le de them.');
+      return;
     }
+
+    const originalEntry = editingEntry;
 
     try {
       setIsSaving(true);
+
+      if (
+        originalEntry &&
+        String(originalEntry.categoryId) !== trimmedCategoryId &&
+        originalEntry.monthlyCategoryId
+      ) {
+        await removeCategoryEntry(originalEntry.monthlyCategoryId, originalEntry.id);
+      }
+
       const updatedRecord = await saveCategoryEntry({
         userId: user.id,
         monthKey,
-        categoryId,
-        budget,
+        categoryId: trimmedCategoryId,
+        budget: parsedBudget,
       });
       setCategoryBudgets(mapRecordToBudgets(updatedRecord, categories));
       setErrorMessage(null);
+      setSelectedCategoryId('');
+      setBudgetInput('');
+      setEditingEntry(null);
     } catch (error) {
       const message =
         error instanceof Error
           ? error.message
           : 'Khong the luu danh muc. Vui long thu lai.';
       setErrorMessage(message);
-      throw new Error(message);
+      window.alert(message);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleEditCategory = (entry: CategoryBudget) => {
+    setSelectedCategoryId(String(entry.categoryId));
+    setBudgetInput(Math.round(entry.budget ?? 0).toString());
+    setEditingEntry(entry);
+  };
+
+  const handleCancelEdit = () => {
+    setSelectedCategoryId('');
+    setBudgetInput('');
+    setEditingEntry(null);
+  };
+
+  const handleDeleteCategoryRequest = (entry: CategoryBudget) => {
+    setPendingDelete(entry);
+  };
+
+  const handleCancelDelete = () => {
+    if (isSaving) {
+      return;
+    }
+    setPendingDelete(null);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!user || !pendingDelete) {
+      return;
+    }
+
+    try {
+      setIsSaving(true);
+      const updatedRecord = await removeCategoryEntry(
+        pendingDelete.monthlyCategoryId,
+        pendingDelete.id
+      );
+      setCategoryBudgets(mapRecordToBudgets(updatedRecord, categories));
+      setErrorMessage(null);
+
+      if (editingEntry && String(editingEntry.id) === String(pendingDelete.id)) {
+        handleCancelEdit();
+      }
+
+      setPendingDelete(null);
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'Khong the xoa danh muc. Vui long thu lai.';
+      setErrorMessage(message);
+      window.alert(message);
     } finally {
       setIsSaving(false);
     }
@@ -197,6 +289,9 @@ export default function UserCategoryPage() {
             key={`${item.monthlyCategoryId}-${item.id}`}
             name={item.name}
             budget={item.budget}
+            onEdit={() => handleEditCategory(item)}
+            onDelete={() => handleDeleteCategoryRequest(item)}
+            disabled={isSaving}
           />
         ))}
       </div>
@@ -217,7 +312,13 @@ export default function UserCategoryPage() {
         disabled={shouldDisableToolbar}
         isLoading={isFetching}
         isSaving={isSaving}
-        onAddCategory={handleAddCategory}
+        isEditing={editingEntry !== null}
+        selectedCategoryId={selectedCategoryId}
+        budgetValue={budgetInput}
+        onSelectCategory={(value) => setSelectedCategoryId(value)}
+        onBudgetChange={(value) => setBudgetInput(value)}
+        onSubmit={handleSubmitCategory}
+        onCancelEdit={editingEntry ? handleCancelEdit : undefined}
       />
 
       {errorMessage && (
@@ -227,6 +328,20 @@ export default function UserCategoryPage() {
       )}
 
       <div className="mt-6">{renderContent()}</div>
+
+      <ModalConfirmDanger
+        open={pendingDelete !== null}
+        description={
+          pendingDelete
+            ? `Ban co chac muon xoa danh muc "${pendingDelete.name}"?`
+            : 'Ban co chac muon xoa danh muc nay?'
+        }
+        confirmLabel="Xoa"
+        cancelLabel="Huy"
+        isProcessing={isSaving}
+        onConfirm={handleConfirmDelete}
+        onCancel={handleCancelDelete}
+      />
     </section>
   );
 }

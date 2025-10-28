@@ -1,27 +1,77 @@
-export default function ConfirmDeleteModal() {
+type ModalConfirmDangerProps = {
+  open: boolean;
+  title?: string;
+  description: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  isProcessing?: boolean;
+  onConfirm: () => void | Promise<void>;
+  onCancel: () => void | Promise<void>;
+};
+
+const ModalConfirmDanger = ({
+  open,
+  title = 'Xac nhan',
+  description,
+  confirmLabel = 'Xoa',
+  cancelLabel = 'Huy',
+  isProcessing = false,
+  onConfirm,
+  onCancel,
+}: ModalConfirmDangerProps) => {
+  if (!open) {
+    return null;
+  }
+
+  const handleCancel = () => {
+    if (isProcessing) {
+      return;
+    }
+    void onCancel();
+  };
+
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/40">
-      <div className="bg-white rounded-lg shadow-xl w-[400px] p-6">
-        {/* Tiêu đề */}
-        <h2 className="text-lg font-semibold text-slate-800 mb-2">Xác nhận</h2>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-confirm-danger-title"
+    >
+      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
+        <h2
+          id="modal-confirm-danger-title"
+          className="mb-2 text-lg font-semibold text-slate-800"
+        >
+          {title}
+        </h2>
 
-        {/* Nội dung */}
-        <p className="text-slate-500 mb-6">
-          Bạn có chắc chắn muốn khóa tài khoản này khỏi hệ thống không?
-        </p>
+        <p className="mb-6 text-sm text-slate-600">{description}</p>
 
-        <hr className="mb-4 border-slate-200" />
-
-        {/* Nút hành động */}
         <div className="flex justify-end gap-3">
-          <button className="px-4 py-2 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors">
-            Hủy
+          <button
+            type="button"
+            onClick={handleCancel}
+            className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={isProcessing}
+          >
+            {cancelLabel}
           </button>
-          <button className="px-4 py-2 rounded-md bg-rose-600 text-white hover:bg-rose-700 transition-colors">
-            Xóa
+          <button
+            type="button"
+            onClick={() => {
+              if (!isProcessing) {
+                void onConfirm();
+              }
+            }}
+            className="rounded-md bg-rose-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={isProcessing}
+          >
+            {isProcessing ? 'Dang xoa...' : confirmLabel}
           </button>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default ModalConfirmDanger;

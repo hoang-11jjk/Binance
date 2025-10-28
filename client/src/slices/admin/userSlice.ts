@@ -41,6 +41,7 @@ export const updateUserStatus = createAsyncThunk<
   try {
     const updatedUser = await updateUserStatusRequest(userId, action === 'unlock');
     return updatedUser;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (_error) {
     return rejectWithValue('Khong the cap nhat trang thai nguoi dung. Vui long thu lai.');
   }
