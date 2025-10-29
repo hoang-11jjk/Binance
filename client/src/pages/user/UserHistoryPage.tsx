@@ -32,6 +32,7 @@ import {
 } from '../../utils/budgetStorage';
 import { getMonthlyBudgetSummary } from '../../components/features/user/Information/services/monthlyBudgetService';
 import type { TransactionRecord as TransactionEntity } from '../../components/features/user/History/services/transactionService';
+import ModalBudgetWarning from '../../components/ui/ModalBudgetWarning/ModalBudgetWarning';
 
 const ITEMS_PER_PAGE = 5;
 const getCurrentMonthKey = () => new Date().toISOString().slice(0, 7);
@@ -62,6 +63,9 @@ const UserHistoryPage = () => {
   const [categoryError, setCategoryError] = useState<string | null>(null);
   const [historyCategories, setHistoryCategories] = useState<Array<{ id: string | number; name: string }>>([]);
   const [isResolvingHistoryCategories, setIsResolvingHistoryCategories] = useState<boolean>(false);
+  const [categoryLimits, setCategoryLimits] = useState<Record<string, number>>({});
+  const [warningOpen, setWarningOpen] = useState<boolean>(false);
+  const [warningText, setWarningText] = useState<string>('');
   const [sortBy, setSortBy] = useState<string>('date');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -214,6 +218,12 @@ const UserHistoryPage = () => {
           .filter(Boolean) as Array<{ id: string | number; name: string }>;
 
         setHistoryCategories(options);
+        // Build category limit map
+        const limitMap: Record<string, number> = {};
+        record.categories.forEach((item: MonthlyCategoryItem) => {
+          limitMap[String(item.categoryId)] = Number(item.budget ?? 0);
+        });
+        setCategoryLimits(limitMap);
       } catch (e) {
         // If resolving fails, keep previous allowed list and surface an error once
         setCategoryError(
@@ -265,6 +275,23 @@ const UserHistoryPage = () => {
     if (!user?.id) {
       window.alert('Vui long dang nhap de them giao dich.');
       return;
+    }
+
+    // Enforce: expense for a category must not exceed its monthly limit
+    const limit = Number(categoryLimits[String(categoryId)] ?? 0);
+    if (limit > 0) {
+      const spentSoFar = transactions
+        .filter((t: TransactionEntity) => String(t.categoryId) === String(categoryId))
+        .reduce((sum, t) => sum + Number(t.budget ?? 0), 0);
+      const nextSpent = spentSoFar + amount;
+      if (nextSpent > limit) {
+        const catName = historyCategories.find((c) => String(c.id) === String(categoryId))?.name ?? 'Danh muc';
+        setWarningText(
+          `Danh muc "${catName}" da vuot gioi han: ${nextSpent.toLocaleString('vi-VN')} / ${limit.toLocaleString('vi-VN')} VND.`
+        );
+        setWarningOpen(true);
+        return;
+      }
     }
 
     try {
@@ -401,6 +428,12 @@ const UserHistoryPage = () => {
           </div>
         </div>
       </div>
+
+      <ModalBudgetWarning
+        open={warningOpen}
+        description={<p>{warningText}</p>}
+        onClose={() => setWarningOpen(false)}
+      />
     </section>
   );
 };

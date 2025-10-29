@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import CategoryToolbar from '../../components/features/user/Category/components/CategoryToolbar/CategoryToolbar';
 import CategoryCard from '../../components/features/user/Category/components/CategoryCard/CategoryCard';
 import ModalConfirmDanger from '../../components/ui/ModalConfirmDanger/ModalConfirmDanger';
+import ModalBudgetWarning from '../../components/ui/ModalBudgetWarning/ModalBudgetWarning';
 import { useAppSelector } from '../../hooks/useRedux';
 import {
   listCategories,
@@ -35,6 +36,7 @@ export default function UserCategoryPage() {
   const [monthKey, setMonthKey] = useState<string>(getCurrentMonthKey());
   const [categories, setCategories] = useState<CategoryRecord[]>([]);
   const [categoryBudgets, setCategoryBudgets] = useState<CategoryBudget[]>([]);
+  const [monthlyTotalBudget, setMonthlyTotalBudget] = useState<number>(0);
   const [isFetching, setIsFetching] = useState<boolean>(false);
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -42,6 +44,8 @@ export default function UserCategoryPage() {
   const [budgetInput, setBudgetInput] = useState<string>('');
   const [editingEntry, setEditingEntry] = useState<CategoryBudget | null>(null);
   const [pendingDelete, setPendingDelete] = useState<CategoryBudget | null>(null);
+  const [warningOpen, setWarningOpen] = useState<boolean>(false);
+  const [warningText, setWarningText] = useState<string>('');
 
   const monthKeyRef = useRef<string>(monthKey);
 
@@ -86,6 +90,7 @@ export default function UserCategoryPage() {
 
         setCategories(categoryList);
         setCategoryBudgets(mapRecordToBudgets(record, categoryList));
+  setMonthlyTotalBudget(Number(record?.totalBudget ?? 0));
         setErrorMessage(null);
         setEditingEntry(null);
         setSelectedCategoryId('');
@@ -174,6 +179,21 @@ export default function UserCategoryPage() {
     }
 
     const originalEntry = editingEntry;
+
+    // Enforce: sum of category budgets cannot exceed monthly total budget (if set)
+    const currentSumExcluding = categoryBudgets
+      .filter((b) => !(originalEntry && String(b.id) === String(originalEntry.id)))
+      .reduce((sum, b) => sum + Number(b.budget ?? 0), 0);
+    const nextSum = currentSumExcluding + parsedBudget;
+    if (Number(monthlyTotalBudget) > 0 && nextSum > Number(monthlyTotalBudget)) {
+      const over = nextSum - Number(monthlyTotalBudget);
+      const catName = categories.find((c) => String(c.id) === trimmedCategoryId)?.name ?? 'Danh muc';
+      setWarningText(
+        `Danh muc "${catName}" se khin tong han muc vuot qua ngan sach thang: ${nextSum.toLocaleString('vi-VN')} / ${Number(monthlyTotalBudget).toLocaleString('vi-VN')} VND (vuot ${over.toLocaleString('vi-VN')} VND).`
+      );
+      setWarningOpen(true);
+      return;
+    }
 
     try {
       setIsSaving(true);
@@ -341,6 +361,12 @@ export default function UserCategoryPage() {
         isProcessing={isSaving}
         onConfirm={handleConfirmDelete}
         onCancel={handleCancelDelete}
+      />
+
+      <ModalBudgetWarning
+        open={warningOpen}
+        description={<p>{warningText}</p>}
+        onClose={() => setWarningOpen(false)}
       />
     </section>
   );
