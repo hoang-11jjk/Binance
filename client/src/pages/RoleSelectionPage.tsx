@@ -36,7 +36,7 @@ const RoleSelectionPage = () => {
                   showTooltip={true}
                   displayOverlayContent={true}
                   overlayContent={
-                    <div className="w-[300px] h-[300px] flex flex-col items-center justify-center bg-gradient-to-br from-[#667eea]/90 to-[#764ba2]/90 rounded-[15px] text-white p-6 text-center">
+                    <div className="w-[300px] h-[300px] flex flex-col items-center justify-center bg-linear-to-br from-[#667eea]/90 to-[#764ba2]/90 rounded-[15px] text-white p-6 text-center">
                       <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mb-4">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -54,7 +54,9 @@ const RoleSelectionPage = () => {
                         </svg>
                       </div>
                       <h2 className="text-2xl font-bold mb-2">Admin</h2>
-                      <p className="text-sm text-white/90">Manage users, categories, and reports</p>
+                      <p className="text-sm text-white/90">
+                        Manage users, categories, and reports
+                      </p>
                     </div>
                   }
                 />
@@ -76,7 +78,7 @@ const RoleSelectionPage = () => {
                   showTooltip={true}
                   displayOverlayContent={true}
                   overlayContent={
-                    <div className="w-[300px] h-[300px] flex flex-col items-center justify-center bg-gradient-to-br from-[#f093fb]/90 to-[#f5576c]/90 rounded-[15px] text-white p-6 text-center">
+                    <div className="w-[300px] h-[300px] flex flex-col items-center justify-center bg-linear-to-br from-[#f093fb]/90 to-[#f5576c]/90 rounded-[15px] text-white p-6 text-center">
                       <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mb-4">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -93,7 +95,9 @@ const RoleSelectionPage = () => {
                         </svg>
                       </div>
                       <h2 className="text-2xl font-bold mb-2">User</h2>
-                      <p className="text-sm text-white/90">Track finances and transactions</p>
+                      <p className="text-sm text-white/90">
+                        Track finances and transactions
+                      </p>
                     </div>
                   }
                 />

@@ -43,7 +43,7 @@ const TableToolbar = ({ sortBy, searchQuery, onSortChange, onSearchChange }: Tab
             placeholder="tìm nội dung"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="h-[38px] w-[160px] rounded-lg border border-[#DEE2E6] bg-[#F9FAFB] px-4 text-sm text-slate-700 placeholder:text-[#9CA3AF] transition-colors focus:outline-none focus:border-indigo-500"
+            className="h-[38px] w-40 rounded-lg border border-[#DEE2E6] bg-[#F9FAFB] px-4 text-sm text-slate-700 placeholder:text-[#9CA3AF] transition-colors focus:outline-none focus:border-indigo-500"
           />
         </div>
 

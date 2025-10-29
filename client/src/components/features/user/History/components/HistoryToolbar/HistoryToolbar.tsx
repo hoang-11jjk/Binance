@@ -97,7 +97,7 @@ const HistoryToolbar = ({
     <div className="w-full bg-white rounded-xl shadow-[0px_8px_16px_rgba(0,0,0,0.15)] px-6 py-6">
       <div className="flex items-center gap-3">
         {/* Amount Input - Số tiền */}
-        <div className="w-[192px]">
+        <div className="w-48">
           <input
             type="text"
             placeholder="Số tiền"

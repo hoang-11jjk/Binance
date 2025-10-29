@@ -186,16 +186,26 @@
     {
       "id": "1",
       "month": "2025-11-01",
-      "balence": 300000,
+      "balence": 2945000,
       "userId": "1",
       "categories": [
         {
-          "id": "38db81ce-2372-4016-b0a8-ff7364c46ccc",
+          "id": "df66eaac-7676-405e-9f45-48e346b3b449",
+          "categoryId": "2",
+          "budget": 2000000
+        },
+        {
+          "id": "45fc17b7-0b0c-403e-994a-b2da4f81b190",
+          "categoryId": "1",
+          "budget": 1000000
+        },
+        {
+          "id": "e4d8f087-9a99-4db5-95da-e9731e6f74a2",
           "categoryId": "3",
-          "budget": 100000
+          "budget": 500000
         }
       ],
-      "totalBudget": 300000
+      "totalBudget": 5000000
     },
     {
       "id": "2",
@@ -225,6 +235,22 @@
       "description": "đóng trọ",
       "createdDate": "2025-10-28",
       "monthlyCategoryId": "2"
+    },
+    {
+      "id": "ff6f",
+      "categoryId": "2",
+      "total": 2000000,
+      "description": "Đóng tiền trọ",
+      "createdDate": "2025-10-29",
+      "monthlyCategoryId": "1"
+    },
+    {
+      "id": "58ab",
+      "categoryId": "1",
+      "total": 55000,
+      "description": "cà hê cà hê",
+      "createdDate": "2025-10-29",
+      "monthlyCategoryId": "1"
     }
   ]
 }

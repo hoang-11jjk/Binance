@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '../../../../hooks/useRedux';
 import { logout } from '../../../../slices/admin/authSlice';
 import '../../../../assets/css/admin/NavBar.css';
-import ConfirmModal from '../ui/ConfirmModal';
+import ConfirmModal from '../ConfirmModal';
 
 const NavBar = () => {
   const dispatch = useAppDispatch();
