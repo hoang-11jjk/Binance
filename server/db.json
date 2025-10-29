@@ -185,11 +185,17 @@
   "monthlyCategories": [
     {
       "id": "1",
-      "month": "2025-02-01",
-      "balence": 30000,
+      "month": "2025-11-01",
+      "balence": 300000,
       "userId": "1",
-      "categories": [],
-      "totalBudget": 30000
+      "categories": [
+        {
+          "id": "38db81ce-2372-4016-b0a8-ff7364c46ccc",
+          "categoryId": "3",
+          "budget": 100000
+        }
+      ],
+      "totalBudget": 300000
     },
     {
       "id": "2",
