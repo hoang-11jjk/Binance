@@ -398,11 +398,11 @@ const UserHistoryPage = () => {
         disabled={isSaving}
       />
       {(categoryError || error) && (
-        <p className="mt-2 text-sm text-red-600">{categoryError || error}</p>
+        <p className="mt-2 text-sm text-red-400">{categoryError || error}</p>
       )}
 
       {/* Table Section */}
-      <div className="py-3 px-5 mt-6 bg-white rounded-xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)] overflow-hidden">
+      <div className="py-3 px-5 mt-6 bg-[#0b0f1a]/90 border border-yellow-500/10 rounded-xl shadow-lg ring-1 ring-yellow-500/10 overflow-hidden">
         <div className="">
           <TableToolbar
             sortBy={sortBy}
@@ -412,7 +412,7 @@ const UserHistoryPage = () => {
           />
 
           {isLoading ? (
-            <div className="py-12 text-center text-slate-500">Dang tai giao dich...</div>
+            <div className="py-12 text-center text-gray-400">Dang tai giao dich...</div>
           ) : (
             <TransactionTable transactions={paginatedTransactions} onDelete={handleDelete} />
           )}

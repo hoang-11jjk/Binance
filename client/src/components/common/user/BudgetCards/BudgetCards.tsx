@@ -13,6 +13,7 @@ import {
   subscribeBudgetEvent,
   type BudgetEventDetail,
 } from '../../../../utils/budgetStorage';
+import MonthPicker from '../../../ui/MonthPicker/MonthPicker';
 
 const currencyFormatter = new Intl.NumberFormat('vi-VN', {
   style: 'currency',
@@ -173,26 +174,30 @@ const BudgetCards = () => {
   };
 
   const formattedRemaining = currencyFormatter.format(summary.remaining ?? 0);
+  const isNegative = (summary.remaining ?? 0) < 0;
 
   return (
     <section className="space-y-4">
-      <div className="rounded-xl bg-white p-6 shadow text-center">
-        <p className="mb-2 text-slate-700">So tien con lai</p>
-        <span className="font-semibold text-emerald-600">{formattedRemaining}</span>
+      <div className="rounded-xl bg-[#0b0f1a]/90 border border-yellow-500/20 p-6 shadow-lg ring-1 ring-yellow-500/10 text-center backdrop-blur-sm">
+        <p className="mb-3 text-gray-300 text-sm font-medium tracking-wide">💰 Số tiền còn lại</p>
+        <span className={`text-2xl font-bold ${isNegative ? 'text-red-400' : 'text-yellow-500'}`}>
+          {formattedRemaining}
+        </span>
       </div>
 
-      <div className="rounded-xl bg-white p-6 shadow text-center">
-        <span className="block text-slate-500 text-sm px-3 mb-2">Chon thang:</span>
-        <input
-          type="month"
+      <div className="rounded-xl bg-[#0b0f1a]/90 border border-yellow-500/20 p-6 shadow-lg ring-1 ring-yellow-500/10 backdrop-blur-sm">
+        <div className="flex items-center justify-center gap-2 mb-4">
+          <span className="text-gray-300 text-sm font-medium tracking-wide">📅 Chọn tháng</span>
+        </div>
+        <MonthPicker
           value={selectedMonth}
-          onChange={(event) => handleMonthChange(event.target.value)}
-          className="w-full max-w-xs mx-auto rounded-md border px-3 py-2 focus:ring-2 focus:ring-indigo-500"
+          onChange={handleMonthChange}
+          className="max-w-xs mx-auto"
         />
         {fetchError && (
-          <span className="sr-only" role="alert">
+          <p className="mt-3 text-sm text-red-400 text-center" role="alert">
             {fetchError}
-          </span>
+          </p>
         )}
       </div>
     </section>

@@ -79,6 +79,11 @@ const loginUser = createAsyncThunk<UserType, LoginPayload, { rejectValue: string
       }
 
       const user = users[0];
+      // If user is blocked (status = false or string 'false'), prevent login
+      const isBlocked = user.status === false || String(user.status).toLowerCase() === 'false';
+      if (isBlocked) {
+        return rejectWithValue('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ hỗ trợ.');
+      }
       // Note: In production, password should be hashed
       // For now, assuming password is stored in db.json (not recommended)
       if (user.password !== password.trim()) {

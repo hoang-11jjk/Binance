@@ -25,15 +25,15 @@ const CategoryCard = ({ name, budget, onEdit, onDelete, disabled = false }: Cate
   };
 
   return (
-    <div className="relative box-border h-[110px] w-full rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition-shadow hover:shadow-md">
+    <div className="relative box-border h-[110px] w-full rounded-xl border border-yellow-500/20 bg-[#0b0f1a]/80 px-4 py-3 shadow-lg shadow-black/20 transition-all hover:shadow-xl hover:shadow-yellow-500/10 hover:border-yellow-500/40">
       <div className="flex h-full items-center gap-4 pr-10">
-        <div className="flex h-[60px] w-[60px] items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+        <div className="flex h-[60px] w-[60px] items-center justify-center rounded-lg bg-yellow-500/10 text-yellow-500 border border-yellow-500/30">
           <span className="text-lg font-semibold leading-none">VN</span>
         </div>
 
         <div className="min-w-0">
-          <p className="truncate text-lg font-semibold text-slate-900">{name}</p>
-          <p className="text-sm text-slate-500">{formattedBudget}</p>
+          <p className="truncate text-lg font-semibold text-gray-200">{name}</p>
+          <p className="text-sm text-yellow-500">{formattedBudget}</p>
         </div>
       </div>
 
@@ -43,7 +43,7 @@ const CategoryCard = ({ name, budget, onEdit, onDelete, disabled = false }: Cate
           aria-label="Xoa danh muc"
           onClick={handleDelete}
           disabled={disabled || !onDelete}
-          className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:border-red-500 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-700 text-gray-400 transition hover:border-red-500 hover:text-red-500 hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <svg
             viewBox="0 0 16 16"
@@ -63,7 +63,7 @@ const CategoryCard = ({ name, budget, onEdit, onDelete, disabled = false }: Cate
           aria-label="Sua danh muc"
           onClick={handleEdit}
           disabled={disabled || !onEdit}
-          className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:border-indigo-500 hover:text-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-700 text-gray-400 transition hover:border-yellow-500 hover:text-yellow-500 hover:bg-yellow-500/10 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <svg
             viewBox="0 0 24 24"

@@ -40,7 +40,7 @@ const loginAdmin = createAsyncThunk<AdminType, LoginPayload, { rejectValue: stri
             }
 
             return admin;
-        } catch (_error) {
+        } catch {
             return rejectWithValue('Unable to reach the server. Please try again.');
         }
     }

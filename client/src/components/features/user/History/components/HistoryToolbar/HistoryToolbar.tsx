@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import NormalInput from '@/components/ui/Input/NormalInput';
 
 const numberFormatter = new Intl.NumberFormat('vi-VN');
 const sanitizeDigits = (value: string) => value.replace(/[^\d]/g, '');
@@ -94,17 +95,17 @@ const HistoryToolbar = ({
     : 'Khong co danh muc';
 
   return (
-    <div className="w-full bg-white rounded-xl shadow-[0px_8px_16px_rgba(0,0,0,0.15)] px-6 py-6">
+    <div className="w-full bg-[#0b0f1a]/90 border border-yellow-500/10 ring-1 ring-yellow-500/10 rounded-xl shadow-[0px_8px_16px_rgba(0,0,0,0.35)] px-6 py-6">
       <div className="flex items-center gap-3">
         {/* Amount Input - Số tiền */}
         <div className="w-48">
-          <input
+          <NormalInput
             type="text"
             placeholder="Số tiền"
             value={formattedAmount}
-            onChange={(event) => handleAmountChange(event.target.value)}
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleAmountChange(event.target.value)}
             disabled={disableInputs}
-            className="w-full h-[42px] px-2 bg-white border border-[#DEE2E6] rounded-md text-slate-800 placeholder:text-[#9CA3AF] text-base font-normal transition-all duration-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-200 disabled:bg-slate-50 disabled:cursor-not-allowed"
+            className="h-[42px]"
           />
         </div>
 
@@ -115,16 +116,16 @@ const HistoryToolbar = ({
               value={selectedCategoryId}
               onChange={(event) => setSelectedCategoryId(event.target.value)}
               disabled={disableCategorySelect}
-              className="w-full h-[42px] appearance-none bg-[#EFEFEF] border border-[#DEE2E6] rounded-md px-3 pr-8 text-[#212529] text-base font-normal transition-all duration-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-200 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full h-[42px] appearance-none bg-gray-800/60 border border-gray-700 rounded-md px-3 pr-8 text-gray-200 text-base font-normal transition-all duration-200 focus:outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <option value="">{categoryPlaceholder}</option>
               {categories.map((category) => (
-                <option key={category.id} value={String(category.id)}>
+                <option className="bg-gray-900" key={category.id} value={String(category.id)}>
                   {category.name}
                 </option>
               ))}
             </select>
-            <span className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-slate-400">
+            <span className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-400">
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
@@ -134,13 +135,13 @@ const HistoryToolbar = ({
 
         {/* Note Input - Ghi chú */}
         <div className="flex-1">
-          <input
+          <NormalInput
             type="text"
             placeholder="Ghi chú"
             value={note}
-            onChange={(event) => setNote(event.target.value)}
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setNote(event.target.value)}
             disabled={disableInputs}
-            className="w-full h-[42px] px-2 bg-white border border-[#DEE2E6] rounded-md text-slate-800 placeholder:text-[#9CA3AF] text-base font-normal transition-all duration-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-200 disabled:bg-slate-50 disabled:cursor-not-allowed"
+            className="h-[42px] w-full"
           />
         </div>
 
@@ -150,7 +151,7 @@ const HistoryToolbar = ({
             type="button"
             onClick={handleAddExpense}
             disabled={disableAddButton}
-            className="w-full h-[42px] bg-[#6366F1] rounded-md text-white text-base font-normal transition-all duration-200 hover:bg-indigo-700 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full h-[42px] bg-yellow-500 rounded-md text-gray-900 text-base font-medium transition-all duration-200 hover:bg-yellow-400 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSubmitting ? 'Đang thêm...' : 'Thêm'}
           </button>

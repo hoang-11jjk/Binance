@@ -29,8 +29,7 @@ export const fetchCategories = createAsyncThunk<Category[], void, { rejectValue:
     try {
       const categories = await getAllCategories();
       return categories;
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (_error) {
+    } catch {
       return rejectWithValue('Khong the tai danh sach danh muc. Vui long thu lai.');
     }
   }
@@ -47,7 +46,7 @@ export const updateCategoryStatus = createAsyncThunk<
       action === 'unblock'
     );
     return updatedCategory;
-  } catch (_error) {
+  } catch {
     return rejectWithValue('Khong the cap nhat trang thai danh muc. Vui long thu lai.');
   }
 });
@@ -60,7 +59,7 @@ export const createCategory = createAsyncThunk<
   try {
     const category = await createCategoryRequest({ name, imageUrl });
     return category;
-  } catch (_error) {
+  } catch {
     return rejectWithValue('Khong the tao danh muc moi. Vui long thu lai.');
   }
 });
@@ -73,7 +72,7 @@ export const editCategory = createAsyncThunk<
   try {
     const category = await updateCategoryRequest(categoryId, data);
     return category;
-  } catch (_error) {
+  } catch {
     return rejectWithValue('Khong the cap nhat danh muc. Vui long thu lai.');
   }
 });

@@ -96,67 +96,67 @@ const  ProfileForm = () => {
   if (!user) {
     return (
       <section className="bg-transparent">
-        <h2 className="mb-8 text-center text-4xl font-semibold text-indigo-600">
+        <h2 className="mb-8 text-center text-3xl font-bold text-yellow-500 tracking-wide">
           Manage Personal Information
         </h2>
-        <p className="text-center text-slate-600">User information is unavailable.</p>
+        <p className="text-center text-gray-400">User information is unavailable.</p>
       </section>
     );
   }
 
   return (
     <section className="bg-transparent">
-      <h2 className="mb-8 text-center text-4xl font-semibold text-indigo-600">
+      <h2 className="mb-8 text-center text-3xl font-bold text-yellow-500 tracking-wide">
         Manage Personal Information
       </h2>
 
       <form className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div>
-          <label className="mb-2 block font-medium text-slate-700">
-            Name <span className="text-red-500">*</span>
+          <label className="mb-2 block font-medium text-gray-300">
+            Name <span className="text-red-400">*</span>
           </label>
           <input
             value={user.fullName}
             readOnly
             aria-readonly="true"
-            className="w-full cursor-default rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-800 shadow-sm focus:outline-none focus:ring-0"
+            className="w-full cursor-default rounded-xl border border-gray-700 bg-gray-800/40 px-4 py-3 text-gray-200 shadow-sm focus:outline-none focus:ring-0"
           />
         </div>
 
         <div>
-          <label className="mb-2 block font-medium text-slate-700">
-            Email <span className="text-red-500">*</span>
+          <label className="mb-2 block font-medium text-gray-300">
+            Email <span className="text-red-400">*</span>
           </label>
           <input
             type="email"
             value={user.email}
             readOnly
             aria-readonly="true"
-            className="w-full cursor-default rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-800 shadow-sm focus:outline-none focus:ring-0"
+            className="w-full cursor-default rounded-xl border border-gray-700 bg-gray-800/40 px-4 py-3 text-gray-200 shadow-sm focus:outline-none focus:ring-0"
           />
         </div>
 
         <div>
-          <label className="mb-2 block font-medium text-slate-700">
-            Phone <span className="text-red-500">*</span>
+          <label className="mb-2 block font-medium text-gray-300">
+            Phone <span className="text-red-400">*</span>
           </label>
           <input
             value={user.phone}
             readOnly
             aria-readonly="true"
-            className="w-full cursor-default rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-800 shadow-sm focus:outline-none focus:ring-0"
+            className="w-full cursor-default rounded-xl border border-gray-700 bg-gray-800/40 px-4 py-3 text-gray-200 shadow-sm focus:outline-none focus:ring-0"
           />
         </div>
 
         <div>
-          <label className="mb-2 block font-medium text-slate-700">
-            Gender <span className="text-red-500">*</span>
+          <label className="mb-2 block font-medium text-gray-300">
+            Gender <span className="text-red-400">*</span>
           </label>
           <input
             value={user.gender ? 'Male' : 'Female'}
             readOnly
             aria-readonly="true"
-            className="w-full cursor-default rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-800 shadow-sm focus:outline-none focus:ring-0"
+            className="w-full cursor-default rounded-xl border border-gray-700 bg-gray-800/40 px-4 py-3 text-gray-200 shadow-sm focus:outline-none focus:ring-0"
           />
         </div>
       </form>
@@ -165,14 +165,14 @@ const  ProfileForm = () => {
         <button
           type="button"
           onClick={handleOpenModal}
-          className="rounded-2xl border-2 border-indigo-500 bg-indigo-50 px-6 py-4 font-semibold text-indigo-600 transition hover:bg-indigo-100 active:scale-[0.99]"
+          className="rounded-xl border-2 border-yellow-500/30 bg-yellow-500/10 px-6 py-4 font-semibold text-yellow-500 transition hover:bg-yellow-500/20 hover:border-yellow-500/50 active:scale-[0.98] shadow-lg shadow-yellow-500/10"
         >
           Change Information
         </button>
         <button
           type="button"
           onClick={handleOpenPasswordModal}
-          className="rounded-2xl border-2 border-indigo-500 bg-indigo-50 px-6 py-4 font-semibold text-indigo-600 transition hover:bg-indigo-100 active:scale-[0.99]"
+          className="rounded-xl border-2 border-yellow-500/30 bg-yellow-500/10 px-6 py-4 font-semibold text-yellow-500 transition hover:bg-yellow-500/20 hover:border-yellow-500/50 active:scale-[0.98] shadow-lg shadow-yellow-500/10"
         >
           Change Password
         </button>

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { X } from 'lucide-react';
+import FormInput from '../ui/Input/FormInput';
 
 export type ChangePasswordPayload = {
   oldPassword: string;
@@ -105,14 +106,14 @@ const ChangePasswordForm = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
-      <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl ring-1 ring-black/5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+      <div className="w-full max-w-lg rounded-2xl bg-[#0b0f1a]/95 shadow-2xl ring-1 ring-yellow-500/20 border border-yellow-500/10">
         <div className="flex items-center justify-between px-6 pt-5 pb-3">
-          <h2 className="text-2xl font-semibold text-slate-900">Change Password</h2>
+          <h2 className="text-2xl font-semibold text-gray-200">Change Password</h2>
           <button
             type="button"
             onClick={handleClose}
-            className="rounded-full p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-full p-2 text-gray-400 transition hover:bg-gray-800 hover:text-yellow-400"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
@@ -121,63 +122,57 @@ const ChangePasswordForm = ({
 
         <form onSubmit={handleSubmit} className="flex flex-col space-y-4 px-6 pb-6">
           <div>
-            <label className="mb-1 block font-medium text-slate-700">
-              Current Password <span className="text-red-500">*</span>
-            </label>
-            <input
+            <FormInput
+              label="Current Password *"
               type="password"
               placeholder="Enter your current password"
               value={formState.oldPassword}
               onChange={(event) => handleInputChange('oldPassword', event.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+              className="w-full"
             />
-            {errors.oldPassword && <p className="mt-1 text-sm text-red-500">{errors.oldPassword}</p>}
+            {errors.oldPassword && <p className="mt-1 text-sm text-red-400">{errors.oldPassword}</p>}
           </div>
 
           <div>
-            <label className="mb-1 block font-medium text-slate-700">
-              New Password <span className="text-red-500">*</span>
-            </label>
-            <input
+            <FormInput
+              label="New Password *"
               type="password"
               placeholder="Enter new password"
               value={formState.newPassword}
               onChange={(event) => handleInputChange('newPassword', event.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+              className="w-full"
             />
-            {errors.newPassword && <p className="mt-1 text-sm text-red-500">{errors.newPassword}</p>}
+            {errors.newPassword && <p className="mt-1 text-sm text-red-400">{errors.newPassword}</p>}
           </div>
 
           <div>
-            <label className="mb-1 block font-medium text-slate-700">
-              Confirm New Password <span className="text-red-500">*</span>
-            </label>
-            <input
+            <FormInput
+              label="Confirm New Password *"
               type="password"
               placeholder="Confirm new password"
               value={formState.confirmPassword}
               onChange={(event) => handleInputChange('confirmPassword', event.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+              className="w-full"
             />
             {errors.confirmPassword && (
-              <p className="mt-1 text-sm text-red-500">{errors.confirmPassword}</p>
+              <p className="mt-1 text-sm text-red-400">{errors.confirmPassword}</p>
             )}
           </div>
 
-          {errorMessage && <p className="text-sm text-red-500">{errorMessage}</p>}
+          {errorMessage && <p className="text-sm text-red-400">{errorMessage}</p>}
 
-          <div className="flex justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex justify-end gap-3 border-t border-gray-800 pt-4">
             <button
               type="button"
               onClick={handleClose}
-              className="rounded-md border border-slate-300 bg-white px-5 py-2.5 text-slate-700 transition hover:bg-slate-100"
+              className="rounded-md border border-gray-700 bg-gray-900/60 px-5 py-2.5 text-gray-300 transition hover:bg-gray-800"
               disabled={isSubmitting}
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-md bg-indigo-600 px-5 py-2.5 font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-70"
+              className="rounded-md bg-yellow-500 px-5 py-2.5 font-semibold text-gray-900 transition hover:bg-yellow-400 disabled:cursor-not-allowed disabled:opacity-70"
               disabled={isSubmitting}
             >
               {isSubmitting ? 'Saving...' : 'Save'}

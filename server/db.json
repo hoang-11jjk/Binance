@@ -145,6 +145,15 @@
       "phone": "0382233445",
       "gender": false,
       "status": true
+    },
+    {
+      "id": "e2cc",
+      "fullName": "Lê Thị Hồng Linh",
+      "email": "lethihonglinh1104@gmail.com",
+      "password": "11042004",
+      "phone": "0989495695",
+      "gender": false,
+      "status": true
     }
   ],
   "categories": [
@@ -186,45 +195,24 @@
     {
       "id": "1",
       "month": "2025-11-01",
-      "balence": 2945000,
+      "balence": 7945000,
       "userId": "1",
       "categories": [
-        {
-          "id": "df66eaac-7676-405e-9f45-48e346b3b449",
-          "categoryId": "2",
-          "budget": 2000000
-        },
-        {
-          "id": "45fc17b7-0b0c-403e-994a-b2da4f81b190",
-          "categoryId": "1",
-          "budget": 1000000
-        },
         {
           "id": "e4d8f087-9a99-4db5-95da-e9731e6f74a2",
           "categoryId": "3",
           "budget": 500000
         }
       ],
-      "totalBudget": 5000000
+      "totalBudget": 10000000
     },
     {
       "id": "2",
       "month": "2025-10-01",
-      "balence": 300000,
+      "balence": 9500000,
       "userId": "1",
-      "categories": [
-        {
-          "id": "d68c715b-7a37-4188-ab0c-227ae3b6e0cf",
-          "categoryId": "2",
-          "budget": 200000
-        },
-        {
-          "id": "cd50b98c-44d3-4de0-be0f-c4f8f62f7278",
-          "categoryId": "3",
-          "budget": 300000
-        }
-      ],
-      "totalBudget": 500000
+      "categories": [],
+      "totalBudget": 10000000
     }
   ],
   "transactions": [
@@ -251,6 +239,25 @@
       "description": "cà hê cà hê",
       "createdDate": "2025-10-29",
       "monthlyCategoryId": "1"
+    },
+    {
+      "id": "2b37",
+      "categoryId": "3",
+      "total": 300000,
+      "description": "chơi nét",
+      "createdDate": "2025-10-30",
+      "monthlyCategoryId": "2"
     }
-  ]
+  ],
+  "dashboardStats": {
+    "totalUsers": 12,
+    "totalCategories": 5,
+    "totalBudget": 5500000,
+    "totalSpending": 2255000,
+    "userGrowth": 36,
+    "categoryGrowth": 14,
+    "budgetGrowth": 36,
+    "spendingGrowth": 36
+  },
+  "videos": []
 }

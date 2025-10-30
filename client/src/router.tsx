@@ -8,6 +8,7 @@ import AdminLayout from './layouts/admin'
 import UserLayout from './layouts/user'
 import UserLoginPage from './pages/user/UserLoginPage'
 import UserRegisterPage from './pages/user/UserRegisterPage'
+import AuthLayout from './layouts/auth/AuthLayout'
 import UserInformationPage from './pages/user/UserInformationPage'
 import UserCategoryPage from './pages/user/UserCategoryPage'
 import UserHistoryPage from './pages/user/UserHistoryPage'
@@ -28,14 +29,18 @@ export const router = createBrowserRouter([
         path: 'admin/login',
         element: <LoginPage />,
       },
+      // New auth route group with persistent background
       {
-        path: 'user/login',
-        element: <UserLoginPage />,
+        path: 'auth',
+        element: <AuthLayout />,
+        children: [
+          { path: 'login', element: <UserLoginPage /> },
+          { path: 'register', element: <UserRegisterPage /> },
+        ],
       },
-      {
-        path: 'user/register',
-        element: <UserRegisterPage />,
-      },
+      // Backward-compatible redirects from old paths
+      { path: 'user/login', element: <Navigate to="/auth/login" replace /> },
+      { path: 'user/register', element: <Navigate to="/auth/register" replace /> },
       {
         path: 'user',
         element: (

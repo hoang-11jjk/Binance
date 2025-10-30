@@ -1,7 +1,7 @@
-import UserRegister from '../../components/forms/userRegister';
+import UserAuthPage from './UserAuthPage';
 
 const UserRegisterPage = () => {
-  return <UserRegister />;
+  return <UserAuthPage initialMode="register" />;
 };
 
 export default UserRegisterPage;

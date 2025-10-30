@@ -285,8 +285,8 @@ export default function UserCategoryPage() {
 
   if (!user) {
     return (
-      <section className="rounded-2xl bg-white p-5 shadow-md">
-        <p className="text-sm text-slate-600">Vui long dang nhap de quan ly danh muc chi tieu.</p>
+      <section className="rounded-2xl bg-[#0b0f1a]/90 border border-yellow-500/10 p-5 shadow-lg ring-1 ring-yellow-500/10">
+        <p className="text-sm text-gray-300">Vui long dang nhap de quan ly danh muc chi tieu.</p>
       </section>
     );
   }
@@ -295,11 +295,11 @@ export default function UserCategoryPage() {
 
   const renderContent = () => {
     if (isFetching && categoryBudgets.length === 0) {
-      return <p className="text-sm text-slate-500">Dang tai danh muc...</p>;
+      return <p className="text-sm text-gray-400">Dang tai danh muc...</p>;
     }
 
     if (categoryBudgets.length === 0) {
-      return <p className="text-sm text-slate-500">{emptyMessage}</p>;
+      return <p className="text-sm text-gray-400">{emptyMessage}</p>;
     }
 
     return (
@@ -319,10 +319,10 @@ export default function UserCategoryPage() {
   };
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-md">
+    <section className="rounded-2xl bg-[#0b0f1a]/90 border border-yellow-500/10 p-5 shadow-lg ring-1 ring-yellow-500/10">
       <div className="mb-4 flex items-center gap-2">
-        <span className="text-slate-500 text-sm">*</span>
-        <h2 className="text-2xl font-semibold text-slate-900">
+        <span className="text-yellow-500 text-sm">📊</span>
+        <h2 className="text-2xl font-bold text-yellow-500 tracking-wide">
           Quan ly danh muc (Theo thang)
         </h2>
       </div>
@@ -342,7 +342,7 @@ export default function UserCategoryPage() {
       />
 
       {errorMessage && (
-        <p className="mt-3 text-sm text-red-600" role="alert">
+        <p className="mt-3 text-sm text-red-400" role="alert">
           {errorMessage}
         </p>
       )}

@@ -8,11 +8,11 @@ import PageTitle from '../../components/common/user/PageTitle/PageTitle';
 
 const UserLayout = () => {
   return (
-    <div className="relative min-h-screen bg-slate-50 text-slate-900">
+    <div className="relative min-h-screen bg-gray-950 text-gray-100">
       <Header />
       <Sidebar />
-      <main className="ml-[220px]">
-        <div className="mx-auto max-w-4xl px-4 py-6 space-y-6">
+      <main className="pt-20">
+        <div className="mx-auto max-w-6xl px-6 py-8 space-y-6">
           <Banner />
           <PageTitle />
           <BudgetCards/>

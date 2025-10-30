@@ -1,6 +1,5 @@
-import { type FormEvent, useEffect, useState } from 'react';
+import { type FormEvent, useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import '../../assets/css/user/login.css';
 import { useAppDispatch, useAppSelector } from '../../hooks/useRedux';
 import { clearError, loginUser, logout } from '../../slices/user/userAuthSlice';
 import { hasMinLength, isRequired } from '../../utils/validation';
@@ -18,15 +17,11 @@ const UserLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [fieldValid, setFieldValid] = useState<Record<string, boolean>>({});
   const [successMessage, setSuccessMessage] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
 
-  useEffect(() => {
-    localStorage.removeItem('token');
-    dispatch(logout());
-    dispatch(clearError());
-  }, [dispatch]);
-
-  const resetFieldError = (field: keyof FieldErrors) => {
+  const resetFieldError = useCallback((field: keyof FieldErrors) => {
     setFieldErrors((prev) => {
       if (!prev[field]) {
         return prev;
@@ -36,7 +31,53 @@ const UserLogin = () => {
       delete updated[field];
       return updated;
     });
-  };
+  }, []);
+
+  const validateField = useCallback((field: string, value: string) => {
+    let isValid = false;
+    let error = '';
+
+    if (field === 'email') {
+      if (!isRequired(value)) {
+        error = 'Please enter your username ...';
+      } else {
+        isValid = true;
+      }
+    } else if (field === 'password') {
+      if (!isRequired(value)) {
+        error = 'Please enter your password ...';
+      } else if (!hasMinLength(value, 6)) {
+        error = 'Password must be at least 6 characters.';
+      } else {
+        isValid = true;
+      }
+    }
+
+    setFieldValid((prev) => ({ ...prev, [field]: isValid }));
+    if (error) {
+      setFieldErrors((prev) => ({ ...prev, [field]: error }));
+    } else {
+      resetFieldError(field as keyof FieldErrors);
+    }
+  }, [resetFieldError]);
+
+  useEffect(() => {
+    // Load saved credentials if exists
+    const savedEmail = localStorage.getItem('rememberedEmail');
+    const savedPassword = localStorage.getItem('rememberedPassword');
+    if (savedEmail && savedPassword) {
+      setEmail(savedEmail);
+      setPassword(savedPassword);
+      setRememberMe(true);
+      // Validate on load
+      validateField('email', savedEmail);
+      validateField('password', savedPassword);
+    } else {
+      localStorage.removeItem('token');
+      dispatch(logout());
+      dispatch(clearError());
+    }
+  }, [dispatch, validateField]);
 
   const validateForm = () => {
     const errors: FieldErrors = {};
@@ -69,6 +110,15 @@ const UserLogin = () => {
       const sessionToken = `user-${loggedInUser.id}`;
       localStorage.setItem('token', sessionToken);
 
+      // Save credentials if Remember Me is checked
+      if (rememberMe) {
+        localStorage.setItem('rememberedEmail', email);
+        localStorage.setItem('rememberedPassword', password);
+      } else {
+        localStorage.removeItem('rememberedEmail');
+        localStorage.removeItem('rememberedPassword');
+      }
+
       setSuccessMessage(`Sign In Successfully`);
       navigate('/user', { replace: true });
     } catch {
@@ -83,6 +133,7 @@ const UserLogin = () => {
     resetFieldError('email');
     setSuccessMessage('');
     setEmail(value);
+    validateField('email', value);
   };
 
   const handlePasswordChange = (value: string) => {
@@ -92,62 +143,125 @@ const UserLogin = () => {
     resetFieldError('password');
     setSuccessMessage('');
     setPassword(value);
+    validateField('password', value);
   };
 
   const isLoading = status === 'loading';
 
   return (
-    <div className="user-login-page">
-      <div className="user-login-form-container">
-        <h1 className="user-login-title">🔐 Sign In</h1>
+    <div className="w-full p-8 rounded-2xl bg-linear-to-br from-gray-900/95 via-gray-800/95 to-gray-900/95 backdrop-blur-md shadow-2xl border border-yellow-500/20 transition-all duration-300 hover:border-yellow-500/40 hover:shadow-yellow-500/10">
+      <div className="relative mb-8">
+        <h1 className="text-4xl font-bold text-center bg-linear-to-r from-yellow-400 via-yellow-500 to-amber-500 bg-clip-text text-transparent">
+          🔐 Sign In
+        </h1>
+        <div className="absolute inset-x-0 -bottom-2 h-px bg-linear-to-r from-transparent via-yellow-500/50 to-transparent" />
+      </div>
 
-        {error && <div className="user-login-error">{error}</div>}
-        {successMessage && <div className="user-login-success">{successMessage}</div>}
+        {error && (
+          <div className="mb-4 p-3 rounded-lg bg-red-900/30 border border-red-500/50 text-red-400 text-sm backdrop-blur-sm">
+            {error}
+          </div>
+        )}
+        {successMessage && (
+          <div className="mb-4 p-3 rounded-lg bg-green-900/30 border border-green-500/50 text-green-400 text-sm backdrop-blur-sm">
+            {successMessage}
+          </div>
+        )}
 
-        <form className="user-login-form" onSubmit={handleSubmit}>
-          <div className="user-login-field">
-            <input
-              id="email"
-              type="text"
-              className={`user-login-input ${fieldErrors.email ? 'error' : ''}`}
-              placeholder="username ..."
-              value={email}
-              onChange={(event) => handleEmailChange(event.target.value)}
-              autoComplete="email"
-              disabled={isLoading}
-            />
-            {fieldErrors.email && <span className="user-login-field-error">{fieldErrors.email}</span>}
+        <form className="space-y-5" onSubmit={handleSubmit}>
+          <div>
+            <div className="relative">
+              <input
+                id="email"
+                type="text"
+                className={`w-full px-4 py-3 pr-12 rounded-lg bg-gray-800/50 border ${
+                  fieldErrors.email
+                    ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/30'
+                    : fieldValid.email
+                    ? 'border-green-500/50 focus:border-green-500 focus:ring-green-500/30'
+                    : 'border-gray-700 focus:border-yellow-500 focus:ring-yellow-500/30'
+                } text-gray-100 focus:ring-2 outline-none transition-all placeholder:text-gray-500 disabled:bg-gray-900/50 disabled:cursor-not-allowed`}
+                placeholder="Username ..."
+                value={email}
+                onChange={(event) => handleEmailChange(event.target.value)}
+                autoComplete="email"
+                disabled={isLoading}
+              />
+              {fieldValid.email && !fieldErrors.email && (
+                <div className="absolute right-4 top-1/2 -translate-y-1/2">
+                  <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                </div>
+              )}
+            </div>
+            <div className="h-5 mt-1.5">
+              {fieldErrors.email && (
+                <span className="text-xs text-red-400 block">{fieldErrors.email}</span>
+              )}
+            </div>
           </div>
 
-          <div className="user-login-field">
-            <input
-              id="password"
-              type="password"
-              className={`user-login-input ${fieldErrors.password ? 'error' : ''}`}
-              placeholder="Password ..."
-              value={password}
-              onChange={(event) => handlePasswordChange(event.target.value)}
-              autoComplete="current-password"
-              disabled={isLoading}
-            />
-            {fieldErrors.password && (
-              <span className="user-login-field-error">{fieldErrors.password}</span>
-            )}
+          <div>
+            <div className="relative">
+              <input
+                id="password"
+                type="password"
+                className={`w-full px-4 py-3 pr-12 rounded-lg bg-gray-800/50 border ${
+                  fieldErrors.password
+                    ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/30'
+                    : fieldValid.password
+                    ? 'border-green-500/50 focus:border-green-500 focus:ring-green-500/30'
+                    : 'border-gray-700 focus:border-yellow-500 focus:ring-yellow-500/30'
+                } text-gray-100 focus:ring-2 outline-none transition-all placeholder:text-gray-500 disabled:bg-gray-900/50 disabled:cursor-not-allowed`}
+                placeholder="Password ..."
+                value={password}
+                onChange={(event) => handlePasswordChange(event.target.value)}
+                autoComplete="current-password"
+                disabled={isLoading}
+              />
+              {fieldValid.password && !fieldErrors.password && (
+                <div className="absolute right-4 top-1/2 -translate-y-1/2">
+                  <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                </div>
+              )}
+            </div>
+            <div className="h-5 mt-1.5">
+              {fieldErrors.password && (
+                <span className="text-xs text-red-400 block">{fieldErrors.password}</span>
+              )}
+            </div>
           </div>
 
-          <button type="submit" className="user-login-button" disabled={isLoading}>
-            <span className="user-login-button-text">
-              {isLoading ? 'Signing in...' : 'Sign In'}
-            </span>
+          <div className="flex items-center space-x-2">
+            <input
+              id="rememberMe"
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="w-4 h-4 rounded border-gray-700 bg-gray-800/50 text-yellow-500 focus:ring-2 focus:ring-yellow-500/30 focus:ring-offset-0 cursor-pointer transition-colors"
+            />
+            <label htmlFor="rememberMe" className="text-sm text-gray-300 cursor-pointer select-none">
+              Remember me
+            </label>
+          </div>
+
+          <button
+            type="submit"
+            className="w-full py-3.5 px-4 bg-linear-to-r from-yellow-500 via-yellow-600 to-amber-600 hover:from-yellow-400 hover:via-yellow-500 hover:to-amber-500 text-gray-900 font-bold rounded-lg transition-all shadow-lg shadow-yellow-500/20 hover:shadow-yellow-500/40 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:from-yellow-500"
+            disabled={isLoading}
+          >
+            {isLoading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
 
-        <div className="user-login-footer">
-          Don't have account?
-          <Link to="/user/register" className="user-login-signup-link">
-            Sign Up Now
-          </Link>
-        </div>
+      <div className="mt-6 text-center text-sm text-gray-400">
+        Don't have account?{' '}
+        <Link to="/auth/register" className="text-yellow-500 hover:text-yellow-400 hover:underline font-medium transition-colors">
+          Sign Up Now
+        </Link>
       </div>
     </div>
   );

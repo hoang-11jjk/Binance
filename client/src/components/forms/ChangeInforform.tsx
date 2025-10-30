@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { X } from 'lucide-react';
 import type { UpdateUserInformationPayload } from '../features/user/Information/services/userInformationService';
+import FormInput from '../ui/Input/FormInput';
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phoneRegex = /^0\d{8,10}$/;
@@ -112,14 +113,14 @@ const ChangeInforform = ({
   const disableSubmit = isSubmitting;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
-      <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+      <div className="w-full max-w-2xl rounded-2xl bg-[#0b0f1a]/95 shadow-2xl ring-1 ring-yellow-500/20 border border-yellow-500/10">
         <div className="flex items-center justify-between px-6 pt-5 pb-3">
-          <h2 className="text-2xl font-semibold text-slate-900">Change Information</h2>
+          <h2 className="text-2xl font-semibold text-gray-200">Change Information</h2>
           <button
             type="button"
             onClick={handleClose}
-            className="rounded-full p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-full p-2 text-gray-400 transition hover:bg-gray-800 hover:text-yellow-400"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
@@ -129,67 +130,61 @@ const ChangeInforform = ({
         <form onSubmit={handleSubmit} className="px-6 pb-6 flex flex-col space-y-4">
           <div className="flex flex-col gap-5">
             <div>
-              <label className="mb-2 block font-medium text-slate-700">
-                Name <span className="text-red-500">*</span>
-              </label>
-              <input
+              <FormInput
+                label="Name *"
                 type="text"
                 value={formState.fullName}
                 onChange={(event) => handleInputChange('fullName', event.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-800 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="w-full"
               />
-              {errors.fullName && <p className="mt-1 text-sm text-red-500">{errors.fullName}</p>}
+              {errors.fullName && <p className="mt-1 text-sm text-red-400">{errors.fullName}</p>}
             </div>
 
             <div>
-              <label className="mb-2 block font-medium text-slate-700">
-                Email <span className="text-red-500">*</span>
-              </label>
-              <input
+              <FormInput
+                label="Email *"
                 type="email"
                 value={formState.email}
                 onChange={(event) => handleInputChange('email', event.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-800 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="w-full"
               />
-              {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email}</p>}
+              {errors.email && <p className="mt-1 text-sm text-red-400">{errors.email}</p>}
             </div>
 
             <div>
-              <label className="mb-2 block font-medium text-slate-700">
-                Phone <span className="text-red-500">*</span>
-              </label>
-              <input
+              <FormInput
+                label="Phone *"
                 type="tel"
                 value={formState.phone}
                 onChange={(event) => handleInputChange('phone', event.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-800 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="w-full"
               />
-              {errors.phone && <p className="mt-1 text-sm text-red-500">{errors.phone}</p>}
+              {errors.phone && <p className="mt-1 text-sm text-red-400">{errors.phone}</p>}
             </div>
 
             <div>
-              <label className="mb-2 block font-medium text-slate-700">
-                Gender <span className="text-red-500">*</span>
+              <label className="mb-2 block font-medium text-gray-300">
+                Gender <span className="text-red-400">*</span>
               </label>
               <select
                 value={formState.gender}
                 onChange={(event) => handleInputChange('gender', event.target.value as GenderOption)}
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-800 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="w-full rounded-xl border border-gray-700 bg-gray-800/60 px-4 py-3 text-gray-200 shadow-sm focus:border-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-500/30"
               >
-                <option value="male">Male</option>
-                <option value="female">Female</option>
+                <option className="bg-gray-900" value="male">Male</option>
+                <option className="bg-gray-900" value="female">Female</option>
               </select>
-              {errors.gender && <p className="mt-1 text-sm text-red-500">{errors.gender}</p>}
+              {errors.gender && <p className="mt-1 text-sm text-red-400">{errors.gender}</p>}
             </div>
           </div>
 
-          {errorMessage && <p className="mt-4 text-sm text-red-500">{errorMessage}</p>}
+          {errorMessage && <p className="mt-4 text-sm text-red-400">{errorMessage}</p>}
 
-          <div className="mt-6 flex justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="mt-6 flex justify-end gap-3 border-t border-gray-800 pt-4">
             <button
               type="button"
               onClick={handleClose}
-              className="rounded-md border border-slate-300 bg-white px-5 py-2.5 text-slate-700 transition hover:bg-slate-100"
+              className="rounded-md border border-gray-700 bg-gray-900/60 px-5 py-2.5 text-gray-300 transition hover:bg-gray-800"
               disabled={isSubmitting}
             >
               Cancel
@@ -197,7 +192,7 @@ const ChangeInforform = ({
             <button
               type="submit"
               disabled={disableSubmit}
-              className="rounded-md bg-indigo-600 px-5 py-2.5 font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-70"
+              className="rounded-md bg-yellow-500 px-5 py-2.5 font-semibold text-gray-900 transition hover:bg-yellow-400 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {isSubmitting ? 'Saving...' : 'Save'}
             </button>

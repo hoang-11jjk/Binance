@@ -1,7 +1,7 @@
-import UserLogin from '../../components/forms/userLogin';
+import UserAuthPage from './UserAuthPage';
 
 const UserLoginPage = () => {
-  return <UserLogin />;
+  return <UserAuthPage initialMode="login" />;
 };
 
 export default UserLoginPage;
