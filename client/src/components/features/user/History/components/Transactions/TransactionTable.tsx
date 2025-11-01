@@ -22,7 +22,7 @@ const TransactionTable = ({ transactions, onDelete }: TransactionTableProps) => 
           {transactions.length === 0 ? (
             <tr>
               <td colSpan={5} className="px-2 py-8 text-center text-gray-400 text-sm">
-                Chưa có giao dịch nào
+                No transactions available
               </td>
             </tr>
           ) : (

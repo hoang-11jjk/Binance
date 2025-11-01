@@ -14,7 +14,7 @@ const TableToolbar = ({ sortBy, searchQuery, onSortChange, onSearchChange }: Tab
       {/* Title */}
       <div className="flex items-center gap-2">
         <FileText className="h-5 w-5 text-gray-200" />
-        <h2 className="text-lg font-normal text-gray-200">Lịch sử giao dịch (theo tháng)</h2>
+        <h2 className="text-lg font-normal text-gray-200">Transaction history (by month)</h2>
       </div>
 
       {/* Controls */}
@@ -26,9 +26,9 @@ const TableToolbar = ({ sortBy, searchQuery, onSortChange, onSearchChange }: Tab
             onChange={(e) => onSortChange(e.target.value)}
             className="h-[38px] w-[172px] rounded-lg border border-gray-700 bg-gray-800/60 px-4 pr-8 text-sm text-gray-200 appearance-none cursor-pointer transition-colors focus:outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30"
           >
-            <option value="date">Sắp xếp theo giá</option>
-            <option value="amount">Sắp xếp theo số tiền</option>
-            <option value="category">Sắp xếp theo danh mục</option>
+            <option value="date">Sort by date</option>
+            <option value="amount">Sort by amount</option>
+            <option value="category">Sort by category</option>
           </select>
           <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -41,7 +41,7 @@ const TableToolbar = ({ sortBy, searchQuery, onSortChange, onSearchChange }: Tab
         <div className="relative">
           <NormalInput
             type="text"
-            placeholder="tìm nội dung"
+            placeholder="Search"
             value={searchQuery}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => onSearchChange(e.target.value)}
             className="h-[38px] w-40"

@@ -28,7 +28,7 @@ const toMonthKey = (value?: string | null) => {
   return trimmed.length >= 7 ? trimmed.slice(0, 7) : trimmed;
 };
 
-const emptyMessage = 'Chua co danh muc nao cho thang nay.';
+const emptyMessage = 'No categories for this month yet.';
 
 export default function UserCategoryPage() {
   const user = useAppSelector((state) => state.userAuth.user);
@@ -104,7 +104,7 @@ export default function UserCategoryPage() {
         const message =
           error instanceof Error
             ? error.message
-            : 'Khong the tai danh muc. Vui long thu lai.';
+            : 'Unable to load categories. Please try again.';
         setCategories([]);
         setCategoryBudgets([]);
         setErrorMessage(message);
@@ -150,12 +150,12 @@ export default function UserCategoryPage() {
 
   const handleSubmitCategory = async () => {
     if (!user) {
-      window.alert('Vui long dang nhap de them danh muc.');
+      window.alert('Please sign in to add categories.');
       return;
     }
 
     if (!monthKey) {
-      window.alert('Khong the xac dinh thang hien tai.');
+      window.alert('Unable to determine the current month.');
       return;
     }
 
@@ -164,17 +164,17 @@ export default function UserCategoryPage() {
     const parsedBudget = Number(digitsOnly);
 
     if (!trimmedCategoryId) {
-      window.alert('Vui long chon danh muc.');
+      window.alert('Please select a category.');
       return;
     }
 
     if (!digitsOnly || Number.isNaN(parsedBudget) || parsedBudget <= 0) {
-      window.alert('Vui long nhap han muc hop le.');
+      window.alert('Please enter a valid limit.');
       return;
     }
 
     if (categories.length === 0) {
-      window.alert('Khong co danh muc hop le de them.');
+      window.alert('No valid categories available to add.');
       return;
     }
 
@@ -187,9 +187,9 @@ export default function UserCategoryPage() {
     const nextSum = currentSumExcluding + parsedBudget;
     if (Number(monthlyTotalBudget) > 0 && nextSum > Number(monthlyTotalBudget)) {
       const over = nextSum - Number(monthlyTotalBudget);
-      const catName = categories.find((c) => String(c.id) === trimmedCategoryId)?.name ?? 'Danh muc';
+      const catName = categories.find((c) => String(c.id) === trimmedCategoryId)?.name ?? 'Category';
       setWarningText(
-        `Danh muc "${catName}" se khin tong han muc vuot qua ngan sach thang: ${nextSum.toLocaleString('vi-VN')} / ${Number(monthlyTotalBudget).toLocaleString('vi-VN')} VND (vuot ${over.toLocaleString('vi-VN')} VND).`
+        `Adding "${catName}" would push the total limit over the monthly budget: ${nextSum.toLocaleString('vi-VN')} / ${Number(monthlyTotalBudget).toLocaleString('vi-VN')} VND (exceeds ${over.toLocaleString('vi-VN')} VND).`
       );
       setWarningOpen(true);
       return;
@@ -221,7 +221,7 @@ export default function UserCategoryPage() {
       const message =
         error instanceof Error
           ? error.message
-          : 'Khong the luu danh muc. Vui long thu lai.';
+          : 'Unable to save category. Please try again.';
       setErrorMessage(message);
       window.alert(message);
     } finally {
@@ -275,7 +275,7 @@ export default function UserCategoryPage() {
       const message =
         error instanceof Error
           ? error.message
-          : 'Khong the xoa danh muc. Vui long thu lai.';
+          : 'Unable to delete category. Please try again.';
       setErrorMessage(message);
       window.alert(message);
     } finally {
@@ -286,7 +286,7 @@ export default function UserCategoryPage() {
   if (!user) {
     return (
       <section className="rounded-2xl bg-[#0b0f1a]/90 border border-yellow-500/10 p-5 shadow-lg ring-1 ring-yellow-500/10">
-        <p className="text-sm text-gray-300">Vui long dang nhap de quan ly danh muc chi tieu.</p>
+        <p className="text-sm text-gray-300">Please sign in to manage spending categories.</p>
       </section>
     );
   }
@@ -295,7 +295,7 @@ export default function UserCategoryPage() {
 
   const renderContent = () => {
     if (isFetching && categoryBudgets.length === 0) {
-      return <p className="text-sm text-gray-400">Dang tai danh muc...</p>;
+      return <p className="text-sm text-gray-400">Loading categories...</p>;
     }
 
     if (categoryBudgets.length === 0) {
@@ -323,7 +323,7 @@ export default function UserCategoryPage() {
       <div className="mb-4 flex items-center gap-2">
         <span className="text-yellow-500 text-sm">📊</span>
         <h2 className="text-2xl font-bold text-yellow-500 tracking-wide">
-          Quan ly danh muc (Theo thang)
+          Manage categories (monthly)
         </h2>
       </div>
 
@@ -353,11 +353,11 @@ export default function UserCategoryPage() {
         open={pendingDelete !== null}
         description={
           pendingDelete
-            ? `Ban co chac muon xoa danh muc "${pendingDelete.name}"?`
-            : 'Ban co chac muon xoa danh muc nay?'
+            ? `Are you sure you want to delete the category "${pendingDelete.name}"?`
+            : 'Are you sure you want to delete this category?'
         }
-        confirmLabel="Xoa"
-        cancelLabel="Huy"
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
         isProcessing={isSaving}
         onConfirm={handleConfirmDelete}
         onCancel={handleCancelDelete}

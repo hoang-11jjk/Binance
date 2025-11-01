@@ -38,7 +38,7 @@ export const fetchTransactions = createAsyncThunk(
       return transactions;
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'Không thể tải danh sách giao dịch.';
+        error instanceof Error ? error.message : 'Unable to load transactions.';
       return rejectWithValue(message);
     }
   }
@@ -55,7 +55,7 @@ export const addTransaction = createAsyncThunk(
       return transaction;
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'Không thể thêm giao dịch.';
+        error instanceof Error ? error.message : 'Unable to add transaction.';
       return rejectWithValue(message);
     }
   }
@@ -72,7 +72,7 @@ export const removeTransaction = createAsyncThunk(
       return id;
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'Không thể xóa giao dịch.';
+        error instanceof Error ? error.message : 'Unable to delete transaction.';
       return rejectWithValue(message);
     }
   }

@@ -111,7 +111,7 @@ const createMonthlyCategoryRecord = async ({
 }: CreateMonthlyCategoryRecordPayload): Promise<MonthlyCategoryRecord> => {
   const normalizedMonth = toMonthKey(monthKey);
   if (!normalizedMonth) {
-    throw new Error('Thang khong hop le.');
+    throw new Error('Invalid month.');
   }
 
   return apiRequest<MonthlyCategoryRecord>('monthlyCategories', 'POST', {
@@ -153,7 +153,7 @@ export const saveCategoryEntry = async ({
 }: SaveCategoryEntryPayload): Promise<MonthlyCategoryRecord> => {
   const normalizedMonth = toMonthKey(monthKey);
   if (!normalizedMonth) {
-    throw new Error('Khong the xac dinh thang hien tai.');
+    throw new Error('Unable to determine the current month.');
   }
 
   const record = await ensureMonthlyCategoryRecord(userId, normalizedMonth);
@@ -217,7 +217,7 @@ export const mapRecordToBudgets = (
       id: item.id,
       monthlyCategoryId: record.id,
       categoryId: item.categoryId,
-      name: category?.name ?? `Danh muc ${lookupKey}`,
+      name: category?.name ?? `Category ${lookupKey}`,
       budget: parsePositiveNumber(item.budget ?? 0),
     };
   });

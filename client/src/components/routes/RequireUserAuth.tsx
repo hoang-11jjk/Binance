@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks/useRedux';
 import { logout, setUser } from '../../slices/user/userAuthSlice';
 import { getUserInformation } from '../features/user/Information/services/userInformationService';
+import { clearStoredToken, getStoredToken } from '../../utils/authStorage';
 
 type RequireUserAuthProps = {
   children: ReactElement;
@@ -26,11 +27,12 @@ const RequireUserAuth = ({ children }: RequireUserAuthProps) => {
   const [isFetchingUser, setIsFetchingUser] = useState(false);
   const [hasTriedRestore, setHasTriedRestore] = useState(false);
 
-  const token = localStorage.getItem('token');
+  const token = getStoredToken();
   const userId = getUserIdFromToken(token);
 
   useEffect(() => {
     if (!userId) {
+      clearStoredToken();
       dispatch(logout());
       return;
     }
@@ -57,7 +59,7 @@ const RequireUserAuth = ({ children }: RequireUserAuthProps) => {
           return;
         }
 
-        localStorage.removeItem('token');
+        clearStoredToken();
         dispatch(logout());
       } finally {
         if (isMounted) {
@@ -74,7 +76,7 @@ const RequireUserAuth = ({ children }: RequireUserAuthProps) => {
   }, [dispatch, user, userId]);
 
   if (!userId) {
-    return <Navigate to="/user/login" replace state={{ from: location }} />;
+    return <Navigate to="/auth/login" replace state={{ from: location }} />;
   }
 
   if (!user && (isFetchingUser || !hasTriedRestore)) {

@@ -1,5 +1,6 @@
 import type { AxiosResponse } from "axios"
 import api from "./axiosInstance"
+import { clearStoredToken, getStoredToken } from "../utils/authStorage"
 
 const apiRequest = async<T>(
     url: string,
@@ -18,7 +19,7 @@ export default apiRequest
 api.interceptors.request.use(
     (config) => {
         // You can add headers or tokens here if needed
-        const token = localStorage.getItem('token')
+        const token = getStoredToken()
         if (token) {
             config.headers = config.headers ?? {}
             config.headers.Authorization = `Bearer ${token}`
@@ -30,11 +31,16 @@ api.interceptors.request.use(
     }
 )
 
-api.interceptors.response.use((res) => res, 
+api.interceptors.response.use(
+    (res) => res,
     (error) => {
         if (error.response?.status === 401) {
-            window.location.href = '/admin/login'
+            const token = getStoredToken() ?? ''
+            clearStoredToken()
+            const isAdmin = token.startsWith('admin-')
+            const redirect = isAdmin ? '/admin/login' : '/auth/login'
+            window.location.href = redirect
         }
-        return Promise.reject(error);
+        return Promise.reject(error)
     }
 )

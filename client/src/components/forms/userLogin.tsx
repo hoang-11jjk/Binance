@@ -1,8 +1,14 @@
 import { type FormEvent, useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks/useRedux';
-import { clearError, loginUser, logout } from '../../slices/user/userAuthSlice';
-import { hasMinLength, isRequired } from '../../utils/validation';
+import { clearError, loginUser } from '../../slices/user/userAuthSlice';
+import { hasMinLength, isRequired, isValidEmail } from '../../utils/validation';
+import {
+  clearStoredToken,
+  loadRememberedEmail,
+  saveRememberedEmail,
+  setStoredToken,
+} from '../../utils/authStorage';
 
 interface FieldErrors {
   email?: string;
@@ -11,7 +17,7 @@ interface FieldErrors {
 
 const UserLogin = () => {
   const dispatch = useAppDispatch();
-  const { status, error } = useAppSelector((state) => state.userAuth);
+  const { status, error, isAuthenticated } = useAppSelector((state) => state.userAuth);
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -39,7 +45,9 @@ const UserLogin = () => {
 
     if (field === 'email') {
       if (!isRequired(value)) {
-        error = 'Please enter your username ...';
+        error = 'Please enter your email address.';
+      } else if (!isValidEmail(value)) {
+        error = 'Please enter a valid email address.';
       } else {
         isValid = true;
       }
@@ -62,28 +70,28 @@ const UserLogin = () => {
   }, [resetFieldError]);
 
   useEffect(() => {
-    // Load saved credentials if exists
-    const savedEmail = localStorage.getItem('rememberedEmail');
-    const savedPassword = localStorage.getItem('rememberedPassword');
-    if (savedEmail && savedPassword) {
+    const savedEmail = loadRememberedEmail();
+    if (savedEmail) {
       setEmail(savedEmail);
-      setPassword(savedPassword);
       setRememberMe(true);
-      // Validate on load
       validateField('email', savedEmail);
-      validateField('password', savedPassword);
-    } else {
-      localStorage.removeItem('token');
-      dispatch(logout());
-      dispatch(clearError());
     }
+    dispatch(clearError());
   }, [dispatch, validateField]);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/user', { replace: true });
+    }
+  }, [isAuthenticated, navigate]);
 
   const validateForm = () => {
     const errors: FieldErrors = {};
 
     if (!isRequired(email)) {
-      errors.email = 'Please enter your username ...';
+      errors.email = 'Please enter your email address.';
+    } else if (!isValidEmail(email)) {
+      errors.email = 'Please enter a valid email address.';
     }
 
     if (!isRequired(password)) {
@@ -105,24 +113,20 @@ const UserLogin = () => {
     }
 
     try {
-      const loggedInUser = await dispatch(loginUser({ email, password })).unwrap();
+      const normalizedEmail = email.trim();
+      const sanitizedPassword = password.trim();
+      const loggedInUser = await dispatch(
+        loginUser({ email: normalizedEmail, password: sanitizedPassword })
+      ).unwrap();
 
       const sessionToken = `user-${loggedInUser.id}`;
-      localStorage.setItem('token', sessionToken);
+      setStoredToken(sessionToken, rememberMe);
+      saveRememberedEmail(rememberMe ? normalizedEmail.toLowerCase() : null);
 
-      // Save credentials if Remember Me is checked
-      if (rememberMe) {
-        localStorage.setItem('rememberedEmail', email);
-        localStorage.setItem('rememberedPassword', password);
-      } else {
-        localStorage.removeItem('rememberedEmail');
-        localStorage.removeItem('rememberedPassword');
-      }
-
-      setSuccessMessage(`Sign In Successfully`);
+      setSuccessMessage('Sign In Successfully');
       navigate('/user', { replace: true });
     } catch {
-      localStorage.removeItem('token');
+      clearStoredToken();
     }
   };
 
@@ -173,7 +177,7 @@ const UserLogin = () => {
             <div className="relative">
               <input
                 id="email"
-                type="text"
+                type="email"
                 className={`w-full px-4 py-3 pr-12 rounded-lg bg-gray-800/50 border ${
                   fieldErrors.email
                     ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/30'
@@ -181,7 +185,7 @@ const UserLogin = () => {
                     ? 'border-green-500/50 focus:border-green-500 focus:ring-green-500/30'
                     : 'border-gray-700 focus:border-yellow-500 focus:ring-yellow-500/30'
                 } text-gray-100 focus:ring-2 outline-none transition-all placeholder:text-gray-500 disabled:bg-gray-900/50 disabled:cursor-not-allowed`}
-                placeholder="Username ..."
+                placeholder="Email address ..."
                 value={email}
                 onChange={(event) => handleEmailChange(event.target.value)}
                 autoComplete="email"

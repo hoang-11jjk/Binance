@@ -40,7 +40,7 @@ const CategoryCard = ({ name, budget, onEdit, onDelete, disabled = false }: Cate
       <div className="absolute right-2 top-2 flex flex-col items-center gap-2">
         <button
           type="button"
-          aria-label="Xoa danh muc"
+          aria-label="Delete category"
           onClick={handleDelete}
           disabled={disabled || !onDelete}
           className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-700 text-gray-400 transition hover:border-red-500 hover:text-red-500 hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-60"
@@ -60,7 +60,7 @@ const CategoryCard = ({ name, budget, onEdit, onDelete, disabled = false }: Cate
 
         <button
           type="button"
-          aria-label="Sua danh muc"
+          aria-label="Edit category"
           onClick={handleEdit}
           disabled={disabled || !onEdit}
           className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-700 text-gray-400 transition hover:border-yellow-500 hover:text-yellow-500 hover:bg-yellow-500/10 disabled:cursor-not-allowed disabled:opacity-60"

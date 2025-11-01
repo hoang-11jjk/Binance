@@ -9,7 +9,7 @@ type ModalBudgetWarningProps = {
 
 const ModalBudgetWarning: FC<ModalBudgetWarningProps> = ({
   open,
-  title = 'Cảnh báo tài chính',
+  title = 'Budget warning',
   description,
   onClose,
 }) => {
@@ -35,7 +35,7 @@ const ModalBudgetWarning: FC<ModalBudgetWarningProps> = ({
             onClick={onClose}
             className="rounded-lg bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/30"
           >
-            Đóng
+            Close
           </button>
         </div>
       </div>

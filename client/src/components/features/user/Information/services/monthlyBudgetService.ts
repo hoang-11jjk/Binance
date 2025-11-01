@@ -70,7 +70,7 @@ const normalizeSummary = async (
       ? record.totalBudget
       : Number(record.balence ?? 0);
   const spent = await fetchTransactionsTotal(record.id);
-  const remaining = Math.max(totalBudget - spent, 0);
+  const remaining = totalBudget - spent;
 
   if (record.totalBudget !== totalBudget || record.balence !== remaining) {
     try {
@@ -179,7 +179,7 @@ export const saveMonthlyBudget = async ({
 
   // After saving, recalculate the balance based on existing transactions.
   const spent = await fetchTransactionsTotal(record.id);
-  const remaining = Math.max(totalBudget - spent, 0);
+  const remaining = totalBudget - spent;
 
   if (record.balence !== remaining) {
     try {

@@ -2,10 +2,11 @@ import { type FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks/useRedux';
 import { clearError, registerUser } from '../../slices/user/userAuthSlice';
-import { hasMinLength, isRequired } from '../../utils/validation';
+import { hasMinLength, hasSpecialCharacter, hasUppercase, isRequired, isValidEmail } from '../../utils/validation';
 
 interface FieldErrors {
-  username?: string;
+  fullName?: string;
+  email?: string;
   password?: string;
   confirmPassword?: string;
 }
@@ -15,7 +16,8 @@ const UserRegister = () => {
   const navigate = useNavigate();
   const { status, error } = useAppSelector((state) => state.userAuth);
 
-  const [username, setUsername] = useState('');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -37,9 +39,19 @@ const UserRegister = () => {
     let isValid = false;
     let error = '';
 
-    if (field === 'username') {
+    if (field === 'fullName') {
       if (!isRequired(value)) {
-        error = 'Please enter your username ...';
+        error = 'Please enter your full name.';
+      } else if (!hasMinLength(value, 2)) {
+        error = 'Full name must be at least 2 characters.';
+      } else {
+        isValid = true;
+      }
+    } else if (field === 'email') {
+      if (!isRequired(value)) {
+        error = 'Please enter your email address.';
+      } else if (!isValidEmail(value)) {
+        error = 'Please enter a valid email address.';
       } else {
         isValid = true;
       }
@@ -48,6 +60,10 @@ const UserRegister = () => {
         error = 'Please enter your password ...';
       } else if (!hasMinLength(value, 6)) {
         error = 'Password must be at least 6 characters.';
+      } else if (!hasUppercase(value)) {
+        error = 'Password must contain at least one uppercase letter.';
+      } else if (!hasSpecialCharacter(value)) {
+        error = 'Password must contain at least one special character.';
       } else {
         isValid = true;
       }
@@ -72,14 +88,26 @@ const UserRegister = () => {
   const validateForm = () => {
     const errors: FieldErrors = {};
 
-    if (!isRequired(username)) {
-      errors.username = 'Please enter your username ...';
+    if (!isRequired(fullName)) {
+      errors.fullName = 'Please enter your full name.';
+    } else if (!hasMinLength(fullName, 2)) {
+      errors.fullName = 'Full name must be at least 2 characters.';
+    }
+
+    if (!isRequired(email)) {
+      errors.email = 'Please enter your email address.';
+    } else if (!isValidEmail(email)) {
+      errors.email = 'Please enter a valid email address.';
     }
 
     if (!isRequired(password)) {
       errors.password = 'Please enter your password ...';
     } else if (!hasMinLength(password, 6)) {
       errors.password = 'Password must be at least 6 characters.';
+    } else if (!hasUppercase(password)) {
+      errors.password = 'Password must contain at least one uppercase letter.';
+    } else if (!hasSpecialCharacter(password)) {
+      errors.password = 'Password must contain at least one special character.';
     }
 
     if (!isRequired(confirmPassword)) {
@@ -101,31 +129,42 @@ const UserRegister = () => {
     }
 
     try {
-      await dispatch(registerUser({ username, password })).unwrap();
+      await dispatch(registerUser({ fullName, email, password })).unwrap();
       setSuccessMessage('Sign Up Successfully');
       
       // Clear form
-      setUsername('');
+      setFullName('');
+      setEmail('');
       setPassword('');
       setConfirmPassword('');
       
       // Redirect to login after 2 seconds
       setTimeout(() => {
-        navigate('/user/login');
+        navigate('/auth/login');
       }, 2000);
     } catch {
       // Error handled by Redux store
     }
   };
 
-  const handleUsernameChange = (value: string) => {
+  const handleFullNameChange = (value: string) => {
     if (error) {
       dispatch(clearError());
     }
-    resetFieldError('username');
+    resetFieldError('fullName');
     setSuccessMessage('');
-    setUsername(value);
-    validateField('username', value);
+    setFullName(value);
+    validateField('fullName', value);
+  };
+
+  const handleEmailChange = (value: string) => {
+    if (error) {
+      dispatch(clearError());
+    }
+    resetFieldError('email');
+    setSuccessMessage('');
+    setEmail(value);
+    validateField('email', value);
   };
 
   const handlePasswordChange = (value: string) => {
@@ -180,18 +219,19 @@ const UserRegister = () => {
               <input
                 type="text"
                 className={`w-full px-4 py-3 pr-12 rounded-lg bg-gray-800/50 border ${
-                  fieldErrors.username
+                  fieldErrors.fullName
                     ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/30'
-                    : fieldValid.username
+                    : fieldValid.fullName
                     ? 'border-green-500/50 focus:border-green-500 focus:ring-green-500/30'
                     : 'border-gray-700 focus:border-yellow-500 focus:ring-yellow-500/30'
                 } text-gray-100 focus:ring-2 outline-none transition-all placeholder:text-gray-500 disabled:bg-gray-900/50 disabled:cursor-not-allowed`}
-                placeholder="Username here ..."
-                value={username}
-                onChange={(e) => handleUsernameChange(e.target.value)}
+                placeholder="Full name ..."
+                value={fullName}
+                onChange={(e) => handleFullNameChange(e.target.value)}
+                autoComplete="name"
                 disabled={isLoading}
               />
-              {fieldValid.username && !fieldErrors.username && (
+              {fieldValid.fullName && !fieldErrors.fullName && (
                 <div className="absolute right-4 top-1/2 -translate-y-1/2">
                   <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
@@ -200,8 +240,40 @@ const UserRegister = () => {
               )}
             </div>
             <div className="h-5 mt-1.5">
-              {fieldErrors.username && (
-                <span className="text-xs text-red-400 block">{fieldErrors.username}</span>
+              {fieldErrors.fullName && (
+                <span className="text-xs text-red-400 block">{fieldErrors.fullName}</span>
+              )}
+            </div>
+          </div>
+
+          <div>
+            <div className="relative">
+              <input
+                type="email"
+                className={`w-full px-4 py-3 pr-12 rounded-lg bg-gray-800/50 border ${
+                  fieldErrors.email
+                    ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/30'
+                    : fieldValid.email
+                    ? 'border-green-500/50 focus:border-green-500 focus:ring-green-500/30'
+                    : 'border-gray-700 focus:border-yellow-500 focus:ring-yellow-500/30'
+                } text-gray-100 focus:ring-2 outline-none transition-all placeholder:text-gray-500 disabled:bg-gray-900/50 disabled:cursor-not-allowed`}
+                placeholder="Email address ..."
+                value={email}
+                onChange={(e) => handleEmailChange(e.target.value)}
+                autoComplete="email"
+                disabled={isLoading}
+              />
+              {fieldValid.email && !fieldErrors.email && (
+                <div className="absolute right-4 top-1/2 -translate-y-1/2">
+                  <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                </div>
+              )}
+            </div>
+            <div className="h-5 mt-1.5">
+              {fieldErrors.email && (
+                <span className="text-xs text-red-400 block">{fieldErrors.email}</span>
               )}
             </div>
           </div>

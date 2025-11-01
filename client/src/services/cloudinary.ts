@@ -27,7 +27,7 @@ export const uploadImageToCloudinary = async (
   });
 
   if (!response.ok) {
-    throw new Error("Khong the upload hinh len Cloudinary. Vui long thu lai.");
+    throw new Error("Unable to upload the image to Cloudinary. Please try again.");
   }
 
   const data = (await response.json()) as CloudinaryUploadResponse;

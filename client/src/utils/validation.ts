@@ -7,4 +7,8 @@ const isValidEmail = (email: string): boolean => {
 
 const hasMinLength = (value: string, minLength: number): boolean => value.trim().length >= minLength;
 
-export { isRequired, isValidEmail, hasMinLength };
+const hasUppercase = (value: string): boolean => /[A-Z]/.test(value);
+
+const hasSpecialCharacter = (value: string): boolean => /[^A-Za-z0-9]/.test(value);
+
+export { isRequired, isValidEmail, hasMinLength, hasUppercase, hasSpecialCharacter };

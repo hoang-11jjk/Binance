@@ -11,10 +11,10 @@ type ModalConfirmDangerProps = {
 
 const ModalConfirmDanger = ({
   open,
-  title = 'Xac nhan',
+  title = 'Confirm action',
   description,
-  confirmLabel = 'Xoa',
-  cancelLabel = 'Huy',
+  confirmLabel = 'Delete',
+  cancelLabel = 'Cancel',
   isProcessing = false,
   onConfirm,
   onCancel,
@@ -66,7 +66,7 @@ const ModalConfirmDanger = ({
             className="rounded-md bg-rose-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
             disabled={isProcessing}
           >
-            {isProcessing ? 'Dang xoa...' : confirmLabel}
+            {isProcessing ? 'Deleting...' : confirmLabel}
           </button>
         </div>
       </div>

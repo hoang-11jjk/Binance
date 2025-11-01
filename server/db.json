@@ -22,7 +22,7 @@
   "users": [
     {
       "id": "1",
-      "fullName": "Nguyễn Văn A",
+      "fullName": "Nguyễn Văn b",
       "email": "nguyenvana@gmail.com",
       "password": "15122004",
       "phone": "0987654321",
@@ -154,41 +154,74 @@
       "phone": "0989495695",
       "gender": false,
       "status": true
+    },
+    {
+      "id": "72d8",
+      "fullName": "Hoang",
+      "email": "Hoang15122004@gmail.com",
+      "password": "Hoang1080*",
+      "phone": "0338470809",
+      "gender": true,
+      "status": true
+    },
+    {
+      "id": "908a",
+      "fullName": "hoang",
+      "email": "nguyenquanghoang1080@gmail.com",
+      "password": "Hoang1080*",
+      "phone": "0338470809",
+      "gender": true,
+      "status": true
+    },
+    {
+      "id": "0ce6",
+      "fullName": "Hoàng Nguyễn",
+      "email": "nguyenquanghoang1234@gmail.com",
+      "password": "Hoang1080*",
+      "phone": "",
+      "gender": true,
+      "status": true
     }
   ],
   "categories": [
     {
       "id": "1",
       "name": "Tiền đi học",
-      "imageUrl": "duong-dan-anh",
+      "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761877039/qltc/categories/k6om60vq6du38zfgxt56.png",
       "status": true,
       "active": true
     },
     {
       "id": "2",
       "name": "Tiền nhà",
-      "imageUrl": "duong-dan-anh",
+      "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761877158/qltc/categories/cwulrpbfwcoqgig8o7bu.png",
       "status": true,
       "active": true
     },
     {
       "id": "3",
       "name": "Giải trí",
-      "imageUrl": "duong-dan-anh",
+      "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761877209/qltc/categories/abikfrvejwjz7rs16xyu.png",
       "status": true,
       "active": true
     },
     {
       "id": "6a80",
-      "name": "Tiền Quần",
-      "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761219617/qltc/categories/tkaix9plejmty2ihzr0r.png",
+      "name": "Mua sắm cá nhân",
+      "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761876977/qltc/categories/nw47p3qdgkxdxj0cfglx.png",
       "active": true
     },
     {
       "id": "7292",
-      "name": "đi chơi",
-      "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761614695/qltc/categories/hlkrs5e9krvalvlia7vz.jpg",
-      "active": false
+      "name": "Xe cộ",
+      "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761877289/qltc/categories/g333wjbhy9slnkvtu2i2.png",
+      "active": true
+    },
+    {
+      "id": "bde2",
+      "name": "Ăn uống",
+      "imageUrl": "https://res.cloudinary.com/dnvt1jxoe/image/upload/v1761877416/qltc/categories/nh3kf1evhpycvf0l8qyk.png",
+      "active": true
     }
   ],
   "monthlyCategories": [
@@ -209,10 +242,26 @@
     {
       "id": "2",
       "month": "2025-10-01",
-      "balence": 9500000,
+      "balence": 3388000,
       "userId": "1",
       "categories": [],
-      "totalBudget": 10000000
+      "totalBudget": 3888000
+    },
+    {
+      "id": "30d5",
+      "userId": "908a",
+      "month": "2025-11-01",
+      "totalBudget": 3800000,
+      "balence": 3800000,
+      "categories": []
+    },
+    {
+      "id": "bbba",
+      "userId": "72d8",
+      "month": "2025-11-01",
+      "totalBudget": 3000000,
+      "balence": 3000000,
+      "categories": []
     }
   ],
   "transactions": [

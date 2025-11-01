@@ -91,7 +91,7 @@ const UserHistoryPage = () => {
         const message =
           fetchError instanceof Error
             ? fetchError.message
-            : 'Khong the tai danh muc. Vui long thu lai.';
+            : 'Unable to load categories. Please try again.';
         setCategories([]);
         setCategoryError(message);
         console.error(fetchError);
@@ -227,7 +227,7 @@ const UserHistoryPage = () => {
       } catch (e) {
         // If resolving fails, keep previous allowed list and surface an error once
         setCategoryError(
-          e instanceof Error ? e.message : 'Khong the tai danh muc thang nay.'
+          e instanceof Error ? e.message : "Unable to load this month's categories."
         );
       } finally {
         setIsResolvingHistoryCategories(false);
@@ -273,7 +273,7 @@ const UserHistoryPage = () => {
 
   const handleAddExpense = async (categoryId: string, amount: number, note: string) => {
     if (!user?.id) {
-      window.alert('Vui long dang nhap de them giao dich.');
+      window.alert('Please sign in to add transactions.');
       return;
     }
 
@@ -285,9 +285,10 @@ const UserHistoryPage = () => {
         .reduce((sum, t) => sum + Number(t.budget ?? 0), 0);
       const nextSpent = spentSoFar + amount;
       if (nextSpent > limit) {
-        const catName = historyCategories.find((c) => String(c.id) === String(categoryId))?.name ?? 'Danh muc';
+        const catName =
+          historyCategories.find((c) => String(c.id) === String(categoryId))?.name ?? 'Category';
         setWarningText(
-          `Danh muc "${catName}" da vuot gioi han: ${nextSpent.toLocaleString('vi-VN')} / ${limit.toLocaleString('vi-VN')} VND.`
+          `Category "${catName}" has exceeded the limit: ${nextSpent.toLocaleString('vi-VN')} / ${limit.toLocaleString('vi-VN')} VND.`
         );
         setWarningOpen(true);
         return;
@@ -320,7 +321,7 @@ const UserHistoryPage = () => {
       setCurrentPage(1);
     } catch (addError) {
       const message =
-        addError instanceof Error ? addError.message : 'Khong the them giao dich.';
+        addError instanceof Error ? addError.message : 'Unable to add transaction.';
       window.alert(message);
     }
   };
@@ -330,7 +331,7 @@ const UserHistoryPage = () => {
       return;
     }
 
-    if (!window.confirm('Ban co chac muon xoa giao dich nay?')) {
+    if (!window.confirm('Are you sure you want to delete this transaction?')) {
       return;
     }
 
@@ -349,7 +350,7 @@ const UserHistoryPage = () => {
       });
     } catch (deleteError) {
       const message =
-        deleteError instanceof Error ? deleteError.message : 'Khong the xoa giao dich.';
+        deleteError instanceof Error ? deleteError.message : 'Unable to delete transaction.';
       window.alert(message);
     }
   };
@@ -412,7 +413,7 @@ const UserHistoryPage = () => {
           />
 
           {isLoading ? (
-            <div className="py-12 text-center text-gray-400">Dang tai giao dich...</div>
+            <div className="py-12 text-center text-gray-400">Loading transactions...</div>
           ) : (
             <TransactionTable transactions={paginatedTransactions} onDelete={handleDelete} />
           )}

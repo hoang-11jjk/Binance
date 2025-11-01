@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../../../hooks/useRedux';
 import { logout } from '../../../../slices/user/userAuthSlice';
+import { clearStoredToken } from '../../../../utils/authStorage';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,7 +13,7 @@ const Header = () => {
   const user = useAppSelector((state) => state.userAuth.user);
 
   const displayName =
-    (user?.fullName && user.fullName.trim().length > 0 ? user.fullName : user?.email) ?? 'Tài khoản';
+    (user?.fullName && user.fullName.trim().length > 0 ? user.fullName : user?.email) ?? 'Account';
 
   // Close dropdown when clicking outside or pressing Escape
   useEffect(() => {
@@ -47,9 +48,9 @@ const Header = () => {
 
   const handleSignOut = () => {
     setIsMenuOpen(false);
-    localStorage.removeItem('token');
+    clearStoredToken();
     dispatch(logout());
-    navigate('/user/login', { replace: true });
+    navigate('/auth/login', { replace: true });
   };
 
   return (
@@ -65,7 +66,7 @@ const Header = () => {
               <span className="text-xl font-bold bg-linear-to-r from-yellow-400 via-yellow-500 to-amber-500 bg-clip-text text-transparent">
                 Financial Manager
               </span>
-              <span className="text-xs text-gray-400 font-medium">Quản lý tài chính thông minh</span>
+              <span className="text-xs text-gray-400 font-medium">Smart financial management</span>
             </div>
           </a>
 
@@ -134,7 +135,7 @@ const Header = () => {
                       <polyline points="16 17 21 12 16 7" />
                       <line x1="21" x2="9" y1="12" y2="12" />
                     </svg>
-                    <span>Đăng xuất</span>
+                    <span>Sign out</span>
                   </button>
                 </div>
               </div>

@@ -13,7 +13,8 @@ export interface UserType {
 }
 
 interface RegisterPayload {
-  username: string;
+  fullName: string;
+  email: string;
   password: string;
 }
 
@@ -39,20 +40,33 @@ const initialState: UserAuthState = {
 // Register user
 const registerUser = createAsyncThunk<UserType, RegisterPayload, { rejectValue: string }>(
   'userAuth/register',
-  async ({ username, password }, { rejectWithValue }) => {
+  async ({ fullName, email, password }, { rejectWithValue }) => {
     try {
-      // Check if username already exists
-      const existingUsers = await apiRequest<UserType[]>(`users?email=${encodeURIComponent(username)}`, 'GET');
-      
+      const trimmedFullName = fullName.trim();
+      const normalizedEmail = email.trim().toLowerCase();
+      const sanitizedPassword = password.trim();
+
+      // Check if username/email already exists (case-insensitive)
+      // First try a direct filtered request
+      let existingUsers = await apiRequest<UserType[]>(`users?email=${encodeURIComponent(normalizedEmail)}`, 'GET');
+
+      if (existingUsers.length === 0) {
+        // Fallback: fetch all and compare case-insensitively (for legacy mixed-case records)
+        const allUsers = await apiRequest<UserType[]>(`users`, 'GET');
+        existingUsers = allUsers.filter(
+          (u) => u.email?.trim().toLowerCase() === normalizedEmail
+        );
+      }
+
       if (existingUsers.length > 0) {
-        return rejectWithValue('Username already exists.');
+        return rejectWithValue('An account with this email already exists.');
       }
 
       // Create new user
       const newUser: Omit<UserType, 'id'> = {
-        fullName: username,
-        email: username,
-        password,
+        fullName: trimmedFullName,
+        email: normalizedEmail,
+        password: sanitizedPassword,
         phone: '',
         gender: true,
         status: true,
@@ -72,17 +86,26 @@ const loginUser = createAsyncThunk<UserType, LoginPayload, { rejectValue: string
   async ({ email, password }, { rejectWithValue }) => {
     try {
       const normalizedEmail = email.trim().toLowerCase();
-      const users = await apiRequest<UserType[]>(`users?email=${encodeURIComponent(normalizedEmail)}`, 'GET');
+      // Try exact match with normalized email first
+      let users = await apiRequest<UserType[]>(`users?email=${encodeURIComponent(normalizedEmail)}`, 'GET');
 
       if (users.length === 0) {
-        return rejectWithValue('Account not found.');
+        // Fallback: fetch all and find case-insensitive match
+        const allUsers = await apiRequest<UserType[]>(`users`, 'GET');
+        const found = allUsers.find(
+          (u) => u.email?.trim().toLowerCase() === normalizedEmail
+        );
+        if (!found) {
+          return rejectWithValue('Account not found.');
+        }
+        users = [found];
       }
 
       const user = users[0];
       // If user is blocked (status = false or string 'false'), prevent login
       const isBlocked = user.status === false || String(user.status).toLowerCase() === 'false';
       if (isBlocked) {
-        return rejectWithValue('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ hỗ trợ.');
+        return rejectWithValue('Your account has been locked. Please contact support.');
       }
       // Note: In production, password should be hashed
       // For now, assuming password is stored in db.json (not recommended)
@@ -112,6 +135,7 @@ const userAuthSlice = createSlice({
     },
     setUser: (state, action: PayloadAction<UserType | null>) => {
       state.user = action.payload;
+      state.isAuthenticated = Boolean(action.payload);
     },
   },
   extraReducers: (builder) => {

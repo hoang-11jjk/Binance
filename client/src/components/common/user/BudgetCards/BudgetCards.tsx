@@ -173,21 +173,27 @@ const BudgetCards = () => {
     setFetchError(null);
   };
 
-  const formattedRemaining = currencyFormatter.format(summary.remaining ?? 0);
-  const isNegative = (summary.remaining ?? 0) < 0;
+  const remainingValue = summary.remaining ?? 0;
+  const formattedAbsRemaining = currencyFormatter.format(Math.abs(remainingValue));
+  const signPrefix = remainingValue > 0 ? '+' : remainingValue < 0 ? '-' : '';
+  const formattedRemaining = signPrefix
+    ? `${signPrefix} ${formattedAbsRemaining}`
+    : formattedAbsRemaining;
+  const remainingColorClass =
+    remainingValue > 0 ? 'text-green-400' : remainingValue < 0 ? 'text-red-400' : 'text-yellow-500';
 
   return (
     <section className="space-y-4">
       <div className="rounded-xl bg-[#0b0f1a]/90 border border-yellow-500/20 p-6 shadow-lg ring-1 ring-yellow-500/10 text-center backdrop-blur-sm">
-        <p className="mb-3 text-gray-300 text-sm font-medium tracking-wide">💰 Số tiền còn lại</p>
-        <span className={`text-2xl font-bold ${isNegative ? 'text-red-400' : 'text-yellow-500'}`}>
+        <p className="mb-3 text-gray-300 text-sm font-medium tracking-wide">So tien con lai</p>
+        <span className={`text-2xl font-bold ${remainingColorClass}`}>
           {formattedRemaining}
         </span>
       </div>
 
       <div className="rounded-xl bg-[#0b0f1a]/90 border border-yellow-500/20 p-6 shadow-lg ring-1 ring-yellow-500/10 backdrop-blur-sm">
         <div className="flex items-center justify-center gap-2 mb-4">
-          <span className="text-gray-300 text-sm font-medium tracking-wide">📅 Chọn tháng</span>
+          <span className="text-gray-300 text-sm font-medium tracking-wide">Chon thang</span>
         </div>
         <MonthPicker
           value={selectedMonth}

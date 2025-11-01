@@ -45,21 +45,23 @@ const Wrapper = styled.div`
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;
-    transition: all 0.2s ease;
+    transition: all 0.25s ease;
     color: #9ca3af; /* gray-400 */
     background-color: transparent;
   }
 
-  /* Float label when focused or has value */
+  /* Float label to top when focused or has value */
   .inputGroup input:focus ~ label,
   .inputGroup input:not(:placeholder-shown) ~ label {
-    transform: translateY(-135%) scale(0.9);
-    background-color: rgba(17, 24, 39, 0.9); /* gray-900/90 */
+    top: 0;
+    transform: translateY(-50%) scale(0.85);
     color: rgb(234, 179, 8); /* yellow-500 */
+    background: linear-gradient(to bottom, transparent 0%, transparent 40%, rgba(11, 15, 26, 0.95) 40%, rgba(11, 15, 26, 0.95) 100%);
+    padding: 0 0.4rem;
   }
 `;
 
-export default function FormInput({ label, id, className = "", placeholder = " ", ...props }: FormInputProps) {
+export default function FormInput({ label, id, className = "", placeholder, ...props }: FormInputProps) {
   const inputId = id || props.name || `fi-${Math.random().toString(36).slice(2, 8)}`;
   return (
     <Wrapper className={className}>

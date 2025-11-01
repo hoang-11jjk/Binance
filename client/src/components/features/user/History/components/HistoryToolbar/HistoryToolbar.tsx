@@ -53,12 +53,12 @@ const HistoryToolbar = ({
     const parsedAmount = digitsOnly ? Number(digitsOnly) : 0;
 
     if (!selectedCategoryId) {
-      window.alert('Vui long chon danh muc chi tieu.');
+      window.alert('Please select a category.');
       return;
     }
 
     if (!digitsOnly || parsedAmount <= 0) {
-      window.alert('Vui long nhap so tien hop le.');
+      window.alert('Please enter a valid amount.');
       return;
     }
 
@@ -69,7 +69,7 @@ const HistoryToolbar = ({
       setNote('');
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'Khong the them chi tieu. Vui long thu lai.';
+        error instanceof Error ? error.message : 'Unable to add expense. Please try again.';
       window.alert(message);
     } finally {
       setIsSubmitting(false);
@@ -89,19 +89,19 @@ const HistoryToolbar = ({
     !isAmountValid;
 
   const categoryPlaceholder = isLoadingCategories
-    ? 'Dang tai danh muc...'
+    ? 'Loading categories...'
     : categories.length > 0
-    ? 'Chon danh muc'
-    : 'Khong co danh muc';
+    ? 'Select a category'
+    : 'No categories available';
 
   return (
     <div className="w-full bg-[#0b0f1a]/90 border border-yellow-500/10 ring-1 ring-yellow-500/10 rounded-xl shadow-[0px_8px_16px_rgba(0,0,0,0.35)] px-6 py-6">
       <div className="flex items-center gap-3">
-        {/* Amount Input - Số tiền */}
+        {/* Amount Input */}
         <div className="w-48">
           <NormalInput
             type="text"
-            placeholder="Số tiền"
+            placeholder="Amount"
             value={formattedAmount}
             onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleAmountChange(event.target.value)}
             disabled={disableInputs}
@@ -109,7 +109,7 @@ const HistoryToolbar = ({
           />
         </div>
 
-        {/* Category Select - Tiền chi tiêu */}
+        {/* Category Select */}
         <div className="w-[180px]">
           <div className="relative">
             <select
@@ -133,11 +133,11 @@ const HistoryToolbar = ({
           </div>
         </div>
 
-        {/* Note Input - Ghi chú */}
+        {/* Note Input */}
         <div className="flex-1">
           <NormalInput
             type="text"
-            placeholder="Ghi chú"
+            placeholder="Note"
             value={note}
             onChange={(event: React.ChangeEvent<HTMLInputElement>) => setNote(event.target.value)}
             disabled={disableInputs}
@@ -145,7 +145,7 @@ const HistoryToolbar = ({
           />
         </div>
 
-        {/* Add Button - Thêm */}
+        {/* Add Button */}
         <div className="w-[150px]">
           <button
             type="button"
@@ -153,7 +153,7 @@ const HistoryToolbar = ({
             disabled={disableAddButton}
             className="w-full h-[42px] bg-yellow-500 rounded-md text-gray-900 text-base font-medium transition-all duration-200 hover:bg-yellow-400 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {isSubmitting ? 'Đang thêm...' : 'Thêm'}
+            {isSubmitting ? 'Adding...' : 'Add'}
           </button>
         </div>
       </div>
