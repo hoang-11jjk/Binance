@@ -1,5 +1,6 @@
 const TOKEN_KEY = 'token';
 const REMEMBERED_EMAIL_KEY = 'rememberedEmail';
+const REMEMBERED_PASSWORD_KEY = 'rememberedPassword';
 
 const isBrowser = typeof window !== 'undefined';
 
@@ -35,6 +36,9 @@ export const clearStoredToken = (): void => {
   const session = getStorage('session');
   local?.removeItem(TOKEN_KEY);
   session?.removeItem(TOKEN_KEY);
+  // Also clear remembered credentials on logout
+  local?.removeItem(REMEMBERED_EMAIL_KEY);
+  local?.removeItem(REMEMBERED_PASSWORD_KEY);
 };
 
 export const saveRememberedEmail = (email: string | null): void => {
@@ -58,4 +62,22 @@ export const loadRememberedEmail = (): string | null => {
 export const isTokenRemembered = (): boolean => {
   const local = getStorage('local');
   return Boolean(local?.getItem(TOKEN_KEY));
+};
+
+export const saveRememberedPassword = (password: string | null): void => {
+  const local = getStorage('local');
+  if (!local) {
+    return;
+  }
+
+  if (password) {
+    local.setItem(REMEMBERED_PASSWORD_KEY, password);
+  } else {
+    local.removeItem(REMEMBERED_PASSWORD_KEY);
+  }
+};
+
+export const loadRememberedPassword = (): string | null => {
+  const local = getStorage('local');
+  return local?.getItem(REMEMBERED_PASSWORD_KEY) ?? null;
 };

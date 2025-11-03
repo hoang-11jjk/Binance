@@ -19,6 +19,7 @@ const NavBar = () => {
     setConfirmOpen(false);
     dispatch(logout());
     localStorage.removeItem('token');
+    // Keep remembered admin credentials so login form can auto-fill after sign out
     navigate('/admin/login', { replace: true });
   };
 

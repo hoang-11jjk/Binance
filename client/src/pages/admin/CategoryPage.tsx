@@ -42,15 +42,46 @@ const CategoryPage = () => {
         }
     }, [dispatch, status]);
 
+    // Accent-insensitive and token-based relative search (supports partial and out-of-order tokens)
     const filteredCategories = useMemo(() => {
-        const normalizedQuery = query.trim().toLowerCase();
-        if (!normalizedQuery) {
-            return categories;
-        }
+        const normalizeText = (s: string) =>
+            (s ?? '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/\u0300-\u036f/g, '') // placeholder; real regex below
+                .normalize('NFC');
 
-        return categories.filter((category) =>
-            category.name?.toLowerCase().includes(normalizedQuery)
-        );
+        // Proper diacritics removal using char class
+        const stripDiacritics = (s: string) =>
+            normalizeText(s)
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .replace(/Đ/g, 'd')
+                .trim();
+
+        const isSubsequence = (needle: string, haystack: string) => {
+            if (!needle) return true;
+            let i = 0;
+            for (const c of haystack) {
+                if (c === needle[i]) i++;
+                if (i === needle.length) return true;
+            }
+            return false;
+        };
+
+        const matchesQuery = (name: string, q: string) => {
+            const nq = stripDiacritics(q);
+            if (!nq) return true;
+            const tokens = nq.split(/\s+/).filter(Boolean);
+            const nameN = stripDiacritics(name ?? '');
+            // every token must be found either as substring or as a subsequence
+            return tokens.every((t) => nameN.includes(t) || isSubsequence(t, nameN));
+        };
+
+        const nq = query.trim();
+        if (!nq) return categories;
+
+        return categories.filter((category) => matchesQuery(category.name ?? '', nq));
     }, [categories, query]);
 
     const totalPages = Math.max(
